@@ -49,7 +49,7 @@ INTERN = [
   key="Turned framework analysis into scalable recommendations and campaign material."),
  dict(co="Wakefit Innovation Limited", role="Retail Sales Intern", when="May\u201925 \u2013 July\u201925", loc="Pune",
   tag="D2C home & sleep brand", stat="\u20b958L+ vs \u20b955L target",
-  resp=["Converted walk-in customers across high-value furniture and mattress categories.", "Ran customer consultations, tailored recommendations and billing."],
+  resp=["Converted walk-in customers across high-value furniture and mattress categories.", "Ran customer consultations, tailored recommendations and billing.", "Opened and set up the store daily, completing PAZO app checklists and arranging bedroom and living-area displays.", "Ran stock counts and barcode scans to match physical inventory with system data, and assisted with the cash-and-carry report.", "Worked with the Backoffice CRM and SAP (MB52) for customer registration and inventory tracking, and learned retail KPIs such as ASP, AOV and UPT."],
   ach=["\u20b920.5L+ in sales revenue and a \u20b91.42L single-day sale.", "\u20b958L+ against a \u20b955L booster-sales target, supporting the store\u2019s rise to Rank 2 in Pune."],
   key="Consultative selling improved conversion and repeat purchase."),
  dict(co="Janwani NGO", role="Social Sector Intern \u2014 Solid Waste Management", when="May\u201924 \u2013 July\u201924", loc="Pune",
