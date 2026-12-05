@@ -15,3 +15,10 @@ fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/
 if(r.ok){s.className='ok';s.textContent='Thank you — your message has been sent. I’ll get back to you soon.';f.reset();return}
 return r.json().catch(function(){return {}}).then(function(d){fail(d&&d.errors&&d.errors[0]&&d.errors[0].message)})
 }).catch(function(){fail('Could not reach the form service.')}).then(function(){b.disabled=false})})}
+(function(){var w=document.querySelector('.tlw'),g=w&&w.querySelector('.gh');if(!g)return;var im=g.firstElementChild,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=0,tgt=0,rot=0,last=0,run=false;
+function calc(){var r=w.getBoundingClientRect(),max=Math.max(0,r.height-g.offsetHeight-8);tgt=Math.min(max,Math.max(0,innerHeight*.4-r.top));}
+function step(){var d=tgt-cur;cur=rm?tgt:cur+d*.14;g.style.transform='translate3d(0,'+cur.toFixed(1)+'px,0)';
+if(!rm){var vel=cur-last;last=cur;rot+=((Math.max(-16,Math.min(16,vel*-1.2)))-rot)*.2;im.style.transform='rotate('+rot.toFixed(1)+'deg)'}
+if(Math.abs(d)>.3||Math.abs(rot)>.3){requestAnimationFrame(step)}else{run=false;im.style.transform='';}}
+function go(){calc();if(!run){run=true;requestAnimationFrame(step)}}
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);addEventListener('load',go);go();})();
