@@ -1,6 +1,7 @@
 import os, json, html
 R = os.path.dirname(os.path.abspath(__file__)); S = R + "/site"
 os.makedirs(S + "/projects", exist_ok=True); os.makedirs(S + "/img", exist_ok=True)
+open(S+"/img/.gitkeep","w").close()
 CFG = json.load(open(R + "/site.config.json"))
 RESUME = os.path.exists(S + "/Riya_Aranake_Resume.pdf")
 def img(n): return os.path.exists(f"{S}/img/{n}")
@@ -16,20 +17,21 @@ def page(path, title, desc, active, body):
     out = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css"></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head><body>
 <header><div class="wrap bar"><a class="logo" href="/">Riya.<i>\u2726</i></a><nav id="nav">{nav}</nav>
 <div class="rt">{RB}<button id="mb" aria-label="Menu" aria-expanded="false">\u2630</button></div></div></header>
 <main>{body}</main>
 <footer><div class="wrap"><div class="fg"><div><a class="logo" href="/">Riya.<i>\u2726</i></a><p>Builder, business thinker and people person.</p></div>
-<div class="fl">{foot}</div></div><p class="sm">\u00a9 2026 Riya Aranake \u00b7 I think. I build. I connect.</p></div></footer>
-<script src="/site.js"></script></body></html>'''
+<div class="fl">{foot}</div></div><p class="sm">\u00a9 2026 Riya Aranake \u00b7 Think \u2022 Build \u2022 Connect</p></div></footer>
+<button id="top" type="button" aria-label="Back to top">\u2191</button><script src="/site.js"></script></body></html>'''
     p = S + path
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(out)
 
 def frame(name, label, cls=""):
-    if img(name): return f'<img class="ph {cls}" src="/img/{name}" alt="{e(label)}" loading="lazy">'
-    return f'<div class="ph ghost {cls}" role="img" aria-label="{e(label)}"><span>{e(label[:1])}</span></div>'
+    # Placeholder always renders; a real image at /img/<name> covers it automatically (no code change, no rebuild).
+    return (f'<div class="ph ghost {cls}" role="img" aria-label="{e(label)}"><span>{e(label[:1])}</span>'
+            f'<img src="/img/{name}" alt="{e(label)}" loading="lazy" onerror="this.remove()"></div>')
 
 # ---------- DATA (content source: Portfolio.docx + approved brief) ----------
 INTERN = [
@@ -95,80 +97,104 @@ PROJ = [
 def btn(t, u, alt=False): return f'<a class="btn{" alt" if alt else ""}" href="{u}">{t}</a>'
 def arrow(t, u): return f'<a class="lk" href="{u}">{t} \u2192</a>'
 def stack(items): return "".join(f"<li>{e(i)}</li>" for i in items)
-
-# ---------- HOME ----------
-def exp_card(x): return f'<article class="card"><span class="eyebrow">{e(x["when"])}</span><h3>{e(x["co"])}</h3><p class="role">{e(x["role"])}</p><p class="stat">{e(x["stat"])}</p></article>'
+def ic(n): return f'<span class="ms" aria-hidden="true">{n}</span>'
+W1 = "M0,32 C320,72 720,0 1440,40 L1440,64 L0,64 Z"
+W2 = "M0,40 C480,0 960,64 1440,24 L1440,64 L0,64 Z"
+def wave(bg, fill, d): return f'<div class="wv" style="background:var(--{bg})" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path style="fill:var(--{fill})" d="{d}"/></svg></div>'
+def band(inner, close=False):
+    return wave("iv", "wine", W1) + f'<section class="band{" close" if close else ""}">{inner}</section>' + ("" if close else wave("wine", "iv", W2))
+def polaroid(n, l, pos): return f'<figure class="pol {pos}">{frame(n, l, "sq")}<figcaption>{l}</figcaption></figure>'
+EI = ["work_history", "storefront", "diversity_1", "science"]
+def exp_card(x, i=0): return f'<article class="card">{ic(EI[i % 4])}<span class="eyebrow">{e(x["when"])}</span><h3>{e(x["co"])}</h3><p class="role">{e(x["role"])}</p><p class="stat">{e(x["stat"])}</p></article>'
 def proj_row(p, i=0):
-    links = f'<a class="btn" href="/projects/{p["slug"]}.html">Read Case Study \u2192</a>'
     return f'''<article class="proj"><div>{frame("proj-"+p["slug"]+".jpg", p["title"])}</div>
-<div class="pt"><span class="eyebrow">{e(p["cat"])}</span><h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p>{links}</div></article>'''
-
+<div class="pt"><span class="eyebrow">{e(p["cat"])}</span><h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p><a class="btn" href="/projects/{p["slug"]}.html">Read Case Study \u2192</a></div></article>'''
+IDS = [("rocket_launch", "Builder", "Rythmic Beats"), ("lightbulb", "Strategic Thinker", "Systems & business analysis"), ("groups", "People Person", "55+ stakeholders engaged"), ("photo_camera", "Creator", "Dance \u00b7 Photography \u00b7 Conversations")]
+strip = "".join(f'<div class="idc">{ic(a)}<div><b>{b}</b><small>{c}</small></div></div>' for a, b, c in IDS)
+pil = "".join(f'<article class="pill">{ic(i)}<h3>{t}</h3><p>{d}</p></article>' for i, t, d in [
+ ("psychology", "Think", "Strategic thinking, curiosity, business understanding and problem-solving."),
+ ("construction", "Build", "Initiative, ownership, entrepreneurship and execution."),
+ ("diversity_3", "Connect", "Communication, collaboration, stakeholder engagement and people skills.")])
+who = f'<div class="wrap two"><div><span class="eyebrow gold">Who I am</span><h2>I think, build, and <em>connect.</em></h2><p>Strategy, execution and people are the three threads running through my work.</p><a class="lk gl" href="/about.html">Read My Story \u2192</a></div><div class="g3">{pil}</div></div>'
+bw = "".join(f'<div class="bwc{" off" if i == 1 else ""}">{frame(n, l, "tall")}<span>{l}</span></div>' for i, (n, l) in enumerate([("beyond-dance.jpg", "Dance"), ("beyond-photo.jpg", "Photography"), ("beyond-people.jpg", "Conversations")]))
+close = '<div class="wrap"><span class="eyebrow gold">Let\u2019s Connect</span><h2>Good things begin with <em>good conversations.</em></h2><p class="lead">Always open to conversations about business, strategy, early-stage ventures and meaningful collaborations.</p>' + btn("Let\u2019s Connect \u2192", "/lets-connect.html") + '</div>'
 home = f'''
 <section class="hero wrap"><div><span class="eyebrow">Builder \u00b7 Business thinker \u00b7 People person</span>
-<h1>Hi, I\u2019m <em>Riya.</em></h1><p class="lead">A builder at heart, a people person by nature, and a creator in many forms.</p>
+<h1>Hi, I\u2019m <em>Riya.</em></h1><p class="lead">A <em>builder</em> at heart, a <em>people person</em> by nature, and a <em>creator</em> in many forms.</p>
+<svg class="brush" viewBox="0 0 200 12" aria-hidden="true"><path d="M2 9.5C52 3.5 130 2.5 198 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
 <div class="cta">{btn("Explore My Journey \u2192", "/internships.html")}{btn("View Projects", "/projects.html", True)}</div></div>
-<div class="collage">{frame("riya.jpg", "Riya", "arch")}</div></section>
-<section class="band"><div class="wrap"><span class="eyebrow gold">Who I am</span><h2>I think, build, and <em>connect.</em></h2>
-<div class="g3">
-<article class="pill"><h3>Think</h3><p>Strategic thinking, curiosity, business understanding and problem-solving.</p></article>
-<article class="pill"><h3>Build</h3><p>Initiative, ownership, entrepreneurship and execution.</p></article>
-<article class="pill"><h3>Connect</h3><p>Communication, collaboration, stakeholder engagement and people skills.</p></article></div></div></section>
+<div class="collage">{frame("riya.jpg", "Riya", "arch")}{polaroid("collage-ideas.jpg", "Building Ideas", "p1")}{polaroid("collage-dance.jpg", "Dance", "p2")}{polaroid("collage-lens.jpg", "Through My Lens", "p3")}</div>
+<div class="strip">{strip}</div></section>
+{band(who)}
 <section class="wrap sec"><span class="eyebrow">Education</span><h2>Foundations in Business, Strategy &amp; Leadership</h2>
-<div class="g2"><article class="card"><span class="eyebrow">2026 \u2013 present</span><h3>Masters\u2019 Union</h3><p>PGP in Technology &amp; Business Management, Young Leaders Cohort.</p></article>
-<article class="card"><span class="eyebrow">2023 \u2013 2026</span><h3>TAPMI</h3><p>BBA \u00b7 CGPA 8.4/10 \u00b7 Rank 22/189. Co-convenor, TAPMI Sustainability Committee.</p></article></div></section>
-<section class="wrap sec"><span class="eyebrow">Experience</span><h2>Hands-On Ownership Across Teams</h2>
-<div class="g3">{"".join(exp_card(x) for x in INTERN)}</div><p class="more">{arrow("Explore all internships", "/internships.html")}</p></section>
+<div class="g2"><article class="card">{ic("school")}<span class="eyebrow">2026 \u2013 present</span><h3>Masters\u2019 Union</h3><p>PGP in Technology &amp; Business Management, Young Leaders Cohort.</p></article>
+<article class="card">{ic("account_balance")}<span class="eyebrow">2023 \u2013 2026</span><h3>TAPMI</h3><p>BBA \u00b7 CGPA 8.4/10 \u00b7 Rank 22/189. Co-convenor, TAPMI Sustainability Committee.</p></article></div></section>
+<section class="tint"><div class="wrap sec"><span class="eyebrow">Experience</span><h2>Hands-On Ownership Across Teams</h2>
+<div class="g3">{"".join(exp_card(x, i) for i, x in enumerate(INTERN))}</div><p class="more">{arrow("Explore all internships", "/internships.html")}</p></div></section>
 <section class="wrap sec"><span class="eyebrow">Featured projects</span><h2>Things I\u2019ve Built &amp; Analysed</h2>
-{"".join(proj_row(p) for p in PROJ)}<p class="more">{arrow("See all projects", "/projects.html")}</p></section>
-<section class="wrap sec"><div class="split"><div><span class="eyebrow">Beyond work</span><h2>Dance, photography and good conversations.</h2><p>The interests that keep me curious, alongside the work.</p>{arrow("Explore Beyond Work", "/beyond-work.html")}</div>
-<div class="g3 mini"><div class="card">Dance</div><div class="card">Photography</div><div class="card">People &amp; conversations</div></div></div></section>
-<section class="band close"><div class="wrap"><h2>Good things begin with <em>good conversations.</em></h2>{btn("Let\u2019s Connect \u2192", "/lets-connect.html")}</div></section>'''
+{"".join(f'<div class="pc{" t" if i else ""}">{proj_row(p)}</div>' for i, p in enumerate(PROJ))}<p class="more">{arrow("View all projects", "/projects.html")}</p></section>
+<section class="tint"><div class="wrap sec split"><div><span class="eyebrow">Beyond work</span><h2>Because Life Happens Beyond the Workdesk.</h2><p>Movement, visual storytelling and unhurried conversations.</p>{arrow("Explore Beyond Work", "/beyond-work.html")}</div><div class="g3 bw">{bw}</div></div></section>
+{band(close, True)}'''
 page("/index.html", "Riya Aranake \u2014 Builder, Business Thinker, Connector", "Portfolio of Riya Aranake: business, strategy, Founder\u2019s Office experience, product building and case studies.", "/", home)
 
 # ---------- INTERNSHIPS ----------
-def tl(x):
+II = ["apartment", "storefront", "volunteer_activism", "science"]
+def tl(x, i=0):
     meta = " \u00b7 ".join(v for v in [x["when"], x["loc"]] if v)
-    return f'''<article class="card tl"><div class="tlh"><div><h2>{e(x["co"])}</h2><p class="role">{e(x["role"])}</p></div><span class="chip">{e(meta)}</span></div>
+    return f'''<article class="card tl n{i % 2}"><div class="tlh"><div class="tlt"><span class="tile">{ic(II[i % 4])}</span><div><h2>{e(x["co"])}</h2><p class="role">{e(x["role"])}</p></div></div><span class="chip">{ic("calendar_today")} {e(meta)}</span></div>
 <div class="g2"><div><h4>Responsibilities</h4><ul>{stack(x["resp"])}</ul></div><div><h4>Achievements</h4><ul>{stack(x["ach"])}</ul></div></div>
-<p class="key"><b>Key contribution:</b> {e(x["key"])}</p></article>'''
+<div class="key"><b>Key contribution</b><p>{e(x["key"])}</p></div></article>'''
 page("/internships.html", "Internships & Field Experience \u2014 Riya Aranake", "Retail sales, social-sector research and corporate responsibility experience.", "/internships.html",
- f'<section class="wrap ph1"><span class="eyebrow">Experience</span><h1>Internships &amp; <em>Field Experience.</em></h1><p class="lead">Learning through execution, stakeholder engagement and real-world projects.</p></section><section class="wrap sec tlw">{"".join(tl(x) for x in INTERN)}</section>')
+ f'<section class="wrap ph1"><span class="eyebrow">Professional experience</span><h1>Internships &amp; <em>Field Experience.</em></h1><p class="lead">Learning through execution, stakeholder engagement and real-world projects.</p></section><section class="wrap sec tlw">{"".join(tl(x, i) for i, x in enumerate(INTERN))}</section>')
 
 # ---------- PROJECTS + CASE STUDIES ----------
+def prow(p, i):
+    if i == 1: return band(f'<div class="wrap">{proj_row(p)}</div>')
+    return f'<section class="wrap {"sec" if i != 2 else "sec2"}"><div class="pc{" t" if i > 1 else ""}">{proj_row(p)}</div></section>'
 page("/projects.html", "Projects \u2014 Riya Aranake", "Product building, startup operations and strategy case studies.", "/projects.html",
- f'<section class="wrap ph1"><span class="eyebrow">Selected work</span><h1>Projects &amp; <em>Case Studies.</em></h1><p class="lead">What I built, what I analysed, and what I learned.</p></section><section class="wrap sec">{"".join(proj_row(p) for p in PROJ)}</section>')
+ f'<section class="wrap ph1"><span class="eyebrow">Selected work</span><h1>Ventures, Strategy &amp; <em>Case Studies.</em></h1><p class="lead">What I built, what I analysed, and what I learned.</p></section>' + "".join(prow(p, i) for i, p in enumerate(PROJ)))
 for p in PROJ:
-    secs = "".join(f'<section class="cs"><h2>{e(h)}</h2>' + ("<ul>"+stack(b)+"</ul>" if len(b) > 1 and all(len(t) < 140 for t in b) else "".join(f"<p>{e(t)}</p>" for t in b)) + "</section>" for h, b in p["S"])
+    secs = ""
+    for h, b in p["S"]:
+        body = "<ul>" + stack(b) + "</ul>" if len(b) > 1 and all(len(t) < 140 for t in b) else "".join(f"<p>{e(t)}</p>" for t in b)
+        secs += f'<section class="kl"><span class="eyebrow">{e(h)}</span><p>{e(b[0])}</p></section>' if h == "Key learnings" else f'<section class="cs"><h2>{e(h)}</h2><div>{body}</div></section>'
     ln = "".join(btn(t + " \u2197", u) for t, u in p["links"])
     page(f'/projects/{p["slug"]}.html', f'{p["title"]} \u2014 Case Study | Riya Aranake', p["desc"][:150], "/projects.html",
-     f'<section class="wrap ph1 narrow"><a class="lk" href="/projects.html">\u2190 Back to projects</a><span class="eyebrow">{e(p["cat"])}{" \u00b7 "+e(p["when"]) if p["when"] else ""}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["desc"])}</p><div class="cta">{ln}</div></section><div class="wrap narrow">{frame("proj-"+p["slug"]+".jpg", p["title"], "wide")}{secs}<p class="more">{arrow("All projects", "/projects.html")}</p></div>')
+     f'<section class="wrap ph1 narrow"><a class="lk" href="/projects.html">\u2190 Back to Projects</a><span class="eyebrow db">{e(p["cat"])}{" \u00b7 "+e(p["when"]) if p["when"] else ""}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["desc"])}</p><div class="cta">{ln}</div></section><div class="wrap narrow">{frame("proj-"+p["slug"]+".jpg", p["title"], "wide")}{secs}<p class="more">{arrow("All projects", "/projects.html")}</p></div>')
 
 # ---------- ABOUT ----------
-BR = [("Strategic Thinking", "Mapped Make in India\u2019s manufacturing challenges with systems-thinking frameworks."),
- ("Ownership", "Conceived, built and launched Rythmic Beats end to end."),
- ("Problem Solving", "Identified 4 waste segregation triggers at Janwani using design thinking and empathy mapping."),
- ("Communication", "Consultative selling at Wakefit: \u20b958L+ against a \u20b955L target."),
- ("Stakeholder Management", "Engaged 55+ stakeholders across PMC, SWaCH, Janwani and communities."),
- ("Cross-functional Collaboration", "Coordinated with 30+ vendors and customers in EIKCAI\u2019s Founder\u2019s Office."),
- ("0\u20131 Execution", "Took Rythmic Beats from idea to a live product with payments and a wallet."),
- ("Business Operations", "Sourcing, customer success and operations at EIKCAI.")]
+BR = [("Strategic Thinking", "Mapped Make in India\u2019s manufacturing challenges with systems-thinking frameworks.", "psychology"),
+ ("Ownership", "Conceived, built and launched Rythmic Beats end to end.", "flag"),
+ ("Problem Solving", "Identified 4 waste segregation triggers at Janwani using design thinking and empathy mapping.", "extension"),
+ ("Communication", "Consultative selling at Wakefit: \u20b958L+ against a \u20b955L target.", "forum"),
+ ("Stakeholder Management", "Engaged 55+ stakeholders across PMC, SWaCH, Janwani and communities.", "handshake"),
+ ("Cross-functional Collaboration", "Coordinated with 30+ vendors and customers in EIKCAI\u2019s Founder\u2019s Office.", "hub"),
+ ("0\u20131 Execution", "Took Rythmic Beats from idea to a live product with payments and a wallet.", "rocket_launch"),
+ ("Business Operations", "Sourcing, customer success and operations at EIKCAI.", "settings")]
+MV = [("bolt", "Entrepreneurial mindset", "Taking ideas from concept to a live product, as with Rythmic Beats."),
+ ("groups", "Leadership approach", "Co-convenor of the TAPMI Sustainability Committee."),
+ ("forum", "Communication strengths", "Consultative selling at Wakefit and stakeholder engagement at Janwani."),
+ ("explore", "Values & aspirations", "Curiosity, ownership and building useful things, growing as a business leader.")]
+bring = f'<div class="wrap"><span class="eyebrow gold">Grounded strengths</span><h2>What I Bring <em>to the Table.</em></h2><div class="g4">{"".join(f"<article class=pill>{ic(i)}<h3>{e(a)}</h3><p>{e(b)}</p></article>" for a, b, i in BR)}</div></div>'
 page("/about.html", "About \u2014 Riya Aranake", "Education, mindset and strengths of Riya Aranake.", "/about.html",
- f'''<section class="wrap ph1"><span class="eyebrow">About</span><h1>The Person Behind the <em>Ambition.</em></h1><p class="lead">Business student and builder with experience in entrepreneurship, Founder\u2019s Office, customer operations, corporate responsibility and social impact.</p></section>
-<section class="wrap sec"><h2>Education</h2><div class="g2"><article class="card"><h3>Masters\u2019 Union</h3><p>PGP in Technology &amp; Business Management, Young Leaders Cohort (2026 \u2013 present).</p></article>
-<article class="card"><h3>TAPMI</h3><p>BBA (2023 \u2013 2026) \u00b7 CGPA 8.4/10 \u00b7 Rank 22/189 \u00b7 Co-convenor, TAPMI Sustainability Committee.</p></article></div></section>
-<section class="band"><div class="wrap"><h2>What I Bring <em>to the Table.</em></h2><div class="g4">{"".join(f'<article class="pill"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in BR)}</div></div></section>
-<section class="wrap sec"><div class="split"><div><h2>Interests</h2><p>Dance, photography, creativity and meeting people.</p></div><div>{arrow("Beyond Work", "/beyond-work.html")}</div></div></section>''')
+ f'''<section class="wrap ph1 two2"><div><span class="eyebrow">About me</span><h1>The Person Behind the <em>Ambition.</em></h1><p class="lead">Business student and builder with experience in entrepreneurship, Founder\u2019s Office, customer operations, corporate responsibility and social impact.</p></div><div>{frame("riya-about.jpg", "Riya", "arch")}</div></section>
+<section class="wrap sec"><h2>Education</h2><div class="g2"><article class="card">{ic("school")}<h3>Masters\u2019 Union</h3><p>PGP in Technology &amp; Business Management, Young Leaders Cohort (2026 \u2013 present).</p></article>
+<article class="card">{ic("account_balance")}<h3>TAPMI</h3><p>BBA (2023 \u2013 2026) \u00b7 CGPA 8.4/10 \u00b7 Rank 22/189 \u00b7 Co-convenor, TAPMI Sustainability Committee.</p></article></div>
+<div class="g4 mv">{"".join(f"<article class=card>{ic(i)}<h3>{e(a)}</h3><p>{e(b)}</p></article>" for i, a, b in MV)}</div></section>
+{band(bring)}
+<section class="wrap sec"><div class="split"><div><h2>Interests</h2><p>Dance, photography, creativity and meeting people.</p></div><div>{arrow("Explore Beyond Work", "/beyond-work.html")}</div></div></section>''')
 
 # ---------- BEYOND WORK ----------
-def gal():
-    g = sorted(f for f in os.listdir(S + "/img") if f.startswith("gallery-"))
-    return '<div class="g3 gal">' + "".join(f'<img class="ph" src="/img/{f}" alt="Photograph by Riya" loading="lazy">' for f in g) + "</div>" if g else ""
+def pf(n, l, cap, rot): return f'<figure class="pol st {rot}">{frame(n, l, "sq")}<figcaption>{cap}</figcaption></figure>'
+def bart(k, t, txt, media, flip=False, tint=False):
+    return f'<article class="bwa{" flip" if flip else ""}{" pc" if tint else ""}"><div class="bwm">{media}</div><div><span class="eyebrow">{k}</span><h2>{t}</h2><p>{txt}</p></div></article>'
+def gal(): return '<div class="g3 gal">' + "".join(frame(f"gallery-{i:02d}.jpg", "Photograph", "sq") for i in range(1, 7)) + "</div>"
 page("/beyond-work.html", "Beyond Work \u2014 Riya Aranake", "Dance, photography and conversations.", "/beyond-work.html",
- f'''<section class="wrap ph1"><span class="eyebrow">Beyond work</span><h1>Because Life Happens <em>Beyond the Workdesk.</em></h1></section>
-<section class="wrap sec g3"><article class="card"><h3>Dance</h3><p>Classical dance and performance, and the reason Rythmic Beats exists.</p></article>
-<article class="card"><h3>Photography</h3><p>Noticing light, framing and small human moments.</p></article>
-<article class="card"><h3>People &amp; Conversations</h3><p>Meeting people, exchanging ideas and exploring new experiences.</p></article></section>
-<section class="wrap sec">{gal()}</section>''')
+ f'''<section class="wrap ph1"><span class="eyebrow">Personal side</span><h1>Because Life Happens <em>Beyond the Workdesk.</em></h1><p class="lead">The interests that keep me curious, expressive and grounded.</p></section>
+<section class="wrap sec bws">{bart("01 \u00b7 Movement", "Dance", "Classical dance and performance, and the reason Rythmic Beats exists.", pf("beyond-dance-1.jpg", "Dance", "Rhythm &amp; discipline", "r1") + pf("beyond-dance-2.jpg", "Dance", "On stage", "r2"))}
+{bart("02 \u00b7 Through my lens", "Photography", "Noticing light, framing and small human moments.", pf("beyond-photo.jpg", "Photography", "Framing everyday stories", "r3"), True, True)}
+{bart("03 \u00b7 Connection", "People &amp; Conversations", "Meeting people, exchanging ideas and exploring new experiences.", frame("beyond-people.jpg", "Conversations", ""))}</section>
+<section class="wrap sec"><span class="eyebrow">Gallery</span><h2>Moments</h2>{gal()}</section>''')
 
 # ---------- CONNECT ----------
 em = CFG.get("email", "")
