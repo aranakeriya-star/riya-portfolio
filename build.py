@@ -115,7 +115,7 @@ def polaroid(n, l, pos): return f'<figure class="pol {pos}">{frame(n, l, "sq")}<
 EI = ["work_history", "storefront", "diversity_1", "science"]
 def exp_card(x, i=0): return f'<article class="card">{ic(EI[i % 4])}<span class="eyebrow">{e(x["when"])}</span><h3>{e(x["co"])}</h3><p class="role">{e(x["role"])}</p><p class="stat">{e(x["stat"])}</p></article>'
 def proj_row(p, i=0):
-    return f'''<article class="proj"><div>{frame("proj-"+p["slug"]+".jpg", p["title"])}</div>
+    return f'''<article class="proj"><div>{frame("proj-"+p["slug"]+".jpg", p["title"], "thumb" if img("proj-"+p["slug"]+".jpg") else "")}</div>
 <div class="pt"><span class="eyebrow">{e(p["cat"])}</span><h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p><a class="btn" href="/projects/{p["slug"]}.html">Read Case Study \u2192</a></div></article>'''
 IDS = [("rocket_launch", "Builder", "Rythmic Beats"), ("lightbulb", "Strategic Thinker", "Systems & business analysis"), ("groups", "People Person", "55+ stakeholders engaged"), ("photo_camera", "Creator", "Dance \u00b7 Photography \u00b7 Conversations")]
 strip = "".join(f'<div class="idc">{ic(a)}<div><b>{e(b)}</b><small>{e(c)}</small></div></div>' for a, b, c in IDS)

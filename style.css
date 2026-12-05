@@ -65,3 +65,4 @@ footer{border-radius:0;margin-top:0;border-top:1px solid rgba(201,154,84,.35)}
 @media(max-width:860px){.nr{display:block}.bar .btn{display:none}}
 .logo-img{display:flex;align-items:center;line-height:0}.logo-img img{display:block;height:46px;width:auto;max-width:100%}@media(max-width:860px){.logo-img img{height:38px}}
 .vid{margin:32px 0;border-radius:24px;overflow:hidden;background:#33221F;box-shadow:0 0 0 1px rgba(201,154,84,.5)}.vid video{display:block;width:100%;aspect-ratio:16/9;background:#33221F}
+.ph.thumb{aspect-ratio:16/9}
