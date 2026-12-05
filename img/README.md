@@ -4,3 +4,4 @@
 - `gallery-01.jpg` … `gallery-06.jpg` – Beyond Work gallery (square crop)
 Missing files simply show the burgundy placeholder.
 - Internships page, per card photo (4:3 or landscape): `internship-cummins.jpg`, `internship-wakefit.jpg`, `internship-janwani.jpg`, `internship-anubhav.jpg`
+- Projects: `proj-cummins-india.jpg` – Cummins India live project thumbnail (16:9 or 4:3)

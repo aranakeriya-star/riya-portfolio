@@ -42,11 +42,6 @@ def frame(name, label, cls=""):
 
 # ---------- DATA (content source: Portfolio.docx + approved brief) ----------
 INTERN = [
- dict(co="Cummins India Limited", role="Corporate Responsibility", when="May\u201926 \u2013 June\u201926", loc="",
-  tag="Sustainability strategy", stat="20+ initiatives proposed",
-  resp=["Evaluated BRSR, UN SDGs and existing corporate responsibility initiatives.", "Identified opportunities to strengthen and scale corporate responsibility efforts."],
-  ach=["Proposed 20+ initiatives aligned with strategic priorities and sustainability objectives.", "Designed 10+ campaign assets: posters, stickers and concept notes."],
-  key="Turned framework analysis into scalable recommendations and campaign material."),
  dict(co="Wakefit Innovation Limited", role="Retail Sales Intern", when="May\u201925 \u2013 July\u201925", loc="Pune",
   tag="D2C home & sleep brand", stat="\u20b958L+ vs \u20b955L target",
   resp=["Converted walk-in customers across high-value furniture and mattress categories.", "Ran customer consultations, tailored recommendations and billing.", "Opened and set up the store daily, completing PAZO app checklists and arranging bedroom and living-area displays.", "Ran stock counts and barcode scans to match physical inventory with system data, and assisted with the cash-and-carry report.", "Worked with the Backoffice CRM and SAP (MB52) for customer registration and inventory tracking, and learned retail KPIs such as ASP, AOV and UPT."],
@@ -81,6 +76,13 @@ PROJ = [
   S=[("Overview", ["EIKCAI is a startup in astro and demi-fine jewellery. My role was in the Founder\u2019s Office."]),
    ("My contribution", ["Sourcing, customer success and operations.", "Coordinated with 30+ vendors.", "Handled 50+ customer interactions."]),
    ("Outcomes", ["\u20b930K+ in offline sales."])]),
+ dict(slug="cummins-india", cat="Live Project \u00b7 Corporate Responsibility", title="Cummins India Limited", when="May\u201926 \u2013 June\u201926",
+  desc="A live corporate responsibility project with Cummins India Limited: evaluating BRSR, UN SDGs and existing initiatives, proposing 20+ initiatives and designing 10+ campaign assets.",
+  links=[],
+  S=[("Project overview", ["A live project with Cummins India Limited in corporate responsibility."]),
+   ("My contribution", ["Evaluated BRSR, UN SDGs and existing corporate responsibility initiatives.", "Identified opportunities to strengthen and scale corporate responsibility efforts."]),
+   ("Outcomes", ["Proposed 20+ initiatives aligned with strategic priorities and sustainability objectives.", "Designed 10+ campaign assets: posters, stickers and concept notes."]),
+   ("Key contribution", ["Turned framework analysis into scalable recommendations and campaign material."])]),
  dict(slug="make-in-india", cat="Strategy \u00b7 Systems Thinking", title="Make in India", when="Sep\u201925 \u2013 Dec\u201925",
   desc="A group strategy project examining why India\u2019s manufacturing push has fallen short of its ambitions. We mapped infrastructure, FDI, policy and workforce factors with systems-thinking tools and tested interventions with a KANE simulation.",
   links=[],
@@ -154,7 +156,7 @@ def tl(x, i=0):
 <div class="tlb"><div class="tlx"><div class="g2"><div><h4>Responsibilities</h4><ul>{stack(x["resp"])}</ul></div><div><h4>Achievements</h4><ul>{stack(x["ach"])}</ul></div></div>
 <div class="key"><b>Key contribution</b><p>{e(x["key"])}</p></div></div>
 <figure class="tlp">{frame("internship-"+slug+".jpg", "Photo", "")}</figure></div></article>'''
-page("/internships.html", "Internships & Field Experience \u2014 Riya Aranake", "Retail sales, social-sector research and corporate responsibility experience.", "/internships.html",
+page("/internships.html", "Internships & Field Experience \u2014 Riya Aranake", "Retail sales and social-sector research experience.", "/internships.html",
  f'<section class="wrap ph1"><span class="eyebrow">Professional experience</span><h1>Internships &amp; <em>Field Experience.</em></h1><p class="lead">Learning through execution, stakeholder engagement and real-world projects.</p></section><section class="wrap sec tlw"><span class="gh" aria-hidden="true"><img src="/img/ghungroo.png" alt="" width="134" height="107"></span>{"".join(tl(x, i) for i, x in enumerate(INTERN))}</section>')
 
 # ---------- PROJECTS + CASE STUDIES ----------
