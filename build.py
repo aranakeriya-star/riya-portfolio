@@ -205,7 +205,7 @@ def cc(icon, label, val, url, ext=False):
 rows = (cc("mail", "Professional email", em, f"mailto:{em}") if em else "") + (cc("work", "LinkedIn", li.replace("https://www.", ""), li, True) if li else "") + (cc("photo_camera", "Instagram", ig.rstrip("/").split("/")[-1], ig, True) if ig else "")
 if ep:
     form = f'''<form class="card" id="cf" action="{e(ep)}" method="post" data-email="{e(em)}"><h2>Send a Note</h2><label>Your name<input name="name" required autocomplete="name"></label><label>Email address<input type="email" name="email" required autocomplete="email"></label>
-<label>Topic<select name="topic"><option>Internship / Full-Time Opportunity</option><option>Project or Venture Collaboration</option><option>Rythmic Beats Inquiry</option><option>Coffee Chat / Networking</option></select></label>
+<label>Topic<select name="topic"><option>Internship / Full-Time Opportunity</option><option>Project or Venture Collaboration</option><option>Rythmic Beats Inquiry</option><option>Coffee Chat / Networking</option><option>Other / General Inquiry</option></select></label>
 <label>Message<textarea name="message" rows="5" required></textarea></label><input type="hidden" name="_subject" value="New message from your portfolio website"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <button class="btn" type="submit">Send Message \u2192</button><p id="cs" role="status" aria-live="polite"></p></form>'''
 else:
