@@ -29,6 +29,12 @@ def page(path, title, desc, active, body):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(out)
 
+def vid(slug, label):
+    # Optional case-study video: if img/<slug>-video.mp4 exists it replaces the placeholder frame.
+    if not os.path.exists(f"{S}/img/{slug}-video.mp4"): return ""
+    return (f'<div class="vid"><video controls preload="metadata" playsinline aria-label="{e(label)} case study video">'
+            f'<source src="/img/{slug}-video.mp4" type="video/mp4">Your browser does not support embedded video.</video></div>')
+
 def frame(name, label, cls=""):
     # Placeholder always renders; a real image at /img/<name> covers it automatically (no code change, no rebuild).
     return (f'<div class="ph ghost {cls}" role="img" aria-label="{e(label)}"><span>{e(label[:1])}</span>'
@@ -162,7 +168,7 @@ for p in PROJ:
         secs += f'<section class="kl"><span class="eyebrow">{e(h)}</span><p>{e(b[0])}</p></section>' if h == "Key learnings" else f'<section class="cs"><h2>{e(h)}</h2><div>{body}</div></section>'
     ln = "".join(btn(t + " \u2197", u) for t, u in p["links"])
     page(f'/projects/{p["slug"]}.html', f'{p["title"]} \u2014 Case Study | Riya Aranake', p["desc"][:150], "/projects.html",
-     f'<section class="wrap ph1 narrow"><a class="lk" href="/projects.html">\u2190 Back to Projects</a><span class="eyebrow db">{e(p["cat"])}{" \u00b7 "+e(p["when"]) if p["when"] else ""}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["desc"])}</p><div class="cta">{ln}</div></section><div class="wrap narrow">{frame("proj-"+p["slug"]+".jpg", p["title"], "wide")}{secs}<p class="more">{arrow("All projects", "/projects.html")}</p></div>')
+     f'<section class="wrap ph1 narrow"><a class="lk" href="/projects.html">\u2190 Back to Projects</a><span class="eyebrow db">{e(p["cat"])}{" \u00b7 "+e(p["when"]) if p["when"] else ""}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["desc"])}</p><div class="cta">{ln}</div></section><div class="wrap narrow">{vid(p["slug"], p["title"]) or frame("proj-"+p["slug"]+".jpg", p["title"], "wide")}{secs}<p class="more">{arrow("All projects", "/projects.html")}</p></div>')
 
 # ---------- ABOUT ----------
 BR = [("Strategic Thinking", "Mapped Make in India\u2019s manufacturing challenges with systems-thinking frameworks.", "psychology"),
