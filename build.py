@@ -1,4 +1,4 @@
-import os, json, html
+import os, json, html, re
 R = os.path.dirname(os.path.abspath(__file__)); S = R + "/site"
 os.makedirs(S + "/projects", exist_ok=True); os.makedirs(S + "/img", exist_ok=True)
 open(S+"/img/.gitkeep","w").close()
@@ -149,9 +149,11 @@ page("/index.html", "Riya Aranake \u2014 Builder, Business Thinker, Connector", 
 II = ["apartment", "storefront", "volunteer_activism", "science"]
 def tl(x, i=0):
     meta = " \u00b7 ".join(v for v in [x["when"], x["loc"]] if v)
+    slug = re.sub(r"[^a-z0-9]+", "-", x["co"].split()[0].lower()).strip("-")
     return f'''<article class="card tl n{i % 2}"><div class="tlh"><div class="tlt"><span class="tile">{ic(II[i % 4])}</span><div><h2>{e(x["co"])}</h2><p class="role">{e(x["role"])}</p></div></div><span class="chip">{ic("calendar_today")} {e(meta)}</span></div>
 <div class="g2"><div><h4>Responsibilities</h4><ul>{stack(x["resp"])}</ul></div><div><h4>Achievements</h4><ul>{stack(x["ach"])}</ul></div></div>
-<div class="key"><b>Key contribution</b><p>{e(x["key"])}</p></div></article>'''
+<div class="key"><b>Key contribution</b><p>{e(x["key"])}</p></div>
+<div class="proof"><figure>{frame("internship-"+slug+".jpg", "Photo", "")}<figcaption>Photo</figcaption></figure><figure>{frame("cert-"+slug+".jpg", "Certificate", "cert")}<figcaption>Internship completion certificate</figcaption></figure></div></article>'''
 page("/internships.html", "Internships & Field Experience \u2014 Riya Aranake", "Retail sales, social-sector research and corporate responsibility experience.", "/internships.html",
  f'<section class="wrap ph1"><span class="eyebrow">Professional experience</span><h1>Internships &amp; <em>Field Experience.</em></h1><p class="lead">Learning through execution, stakeholder engagement and real-world projects.</p></section><section class="wrap sec tlw"><span class="gh" aria-hidden="true"><img src="/img/ghungroo.png" alt="" width="134" height="107"></span>{"".join(tl(x, i) for i, x in enumerate(INTERN))}</section>')
 
