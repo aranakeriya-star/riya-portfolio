@@ -11,8 +11,9 @@ NAV = [("Home", "/"), ("Internships", "/internships.html"), ("Projects", "/proje
        ("About", "/about.html"), ("Beyond Work", "/beyond-work.html"), ("Let\u2019s Connect", "/lets-connect.html")]
 RB = '<a class="btn" href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else ""
 
+FX = (f'<a href="mailto:{CFG["email"]}">{CFG["email"]}</a>' if CFG.get("email") else "") + ('<a href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else "")
 def page(path, title, desc, active, body):
-    nav = "".join(f'<a href="{u}"{" aria-current=page" if u == active else ""}>{n}</a>' for n, u in NAV)
+    nav = "".join(f'<a href="{u}"{" aria-current=page" if u == active else ""}>{n}</a>' for n, u in NAV) + ('<a class="nr" href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else "")
     foot = "".join(f'<a href="{u}">{n}</a>' for n, u in NAV)
     out = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
@@ -22,7 +23,7 @@ def page(path, title, desc, active, body):
 <div class="rt">{RB}<button id="mb" aria-label="Menu" aria-expanded="false">\u2630</button></div></div></header>
 <main>{body}</main>
 <footer><div class="wrap"><div class="fg"><div><a class="logo" href="/">Riya.<i>\u2726</i></a><p>Builder, business thinker and people person.</p></div>
-<div class="fl">{foot}</div></div><p class="sm">\u00a9 2026 Riya Aranake \u00b7 Think \u2022 Build \u2022 Connect</p></div></footer>
+<div class="fl">{foot}{FX}</div></div><p class="sm">\u00a9 2026 Riya Aranake \u00b7 Think \u2022 Build \u2022 Connect</p></div></footer>
 <button id="top" type="button" aria-label="Back to top">\u2191</button><script src="/site.js"></script></body></html>'''
     p = S + path
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -51,13 +52,14 @@ INTERN = [
   ach=["Identified 4 waste segregation triggers using design thinking, empathy mapping and consumer behaviour insights.", "Translated household insights into targeted awareness initiatives."],
   key="Learned to ground community programmes in behavioural insight."),
 ]
-ANUBHAV = dict(co="Anubhav (startup)", role="Research and Networking Intern", when="March\u201924 \u2013 August\u201924", loc="", tag="Research & networking", stat="Research \u00b7 Surveys",
-  resp=["Contributed to survey design and data collection; analysed responses for actionable insights.", "Engaged students and stakeholders to gather feedback and support networking initiatives."],
-  ach=["Collaborated with marketing and social media teams on research-driven activities and pricing-strategy discussions."], key="Research with cross-functional teams.")
+ANUBHAV = dict(co="Anubhav", role="Research and Networking Intern", when="March\u201924 \u2013 August\u201924", loc="", tag="Startup \u00b7 Research & networking", stat="Research \u00b7 Survey design",
+  resp=["Conducted research and contributed to survey design and data collection to generate actionable insights.", "Engaged students and stakeholders to gather feedback, strengthen participation and support networking initiatives."],
+  ach=["Analysed participant responses to identify insights and brainstorm ideas for improving initiative effectiveness.", "Collaborated with cross-functional teams across marketing and social media on research-driven activities and contributed to pricing strategy discussions."],
+  key="Turned survey insights into ideas for improving how an early-stage initiative engages its participants.")
 if CFG.get("show_anubhav"): INTERN.append(ANUBHAV)
 
 PROJ = [
- dict(slug="rythmic-beats", cat="Product \u00b7 Web App", title="Rythmic Beats", when="Oct\u201926 \u2013 Present",
+ dict(slug="rythmic-beats", cat="Product \u00b7 Web App", title="Rythmic Beats", when="Oct\u201926",
   desc="A browser-based multitrack music-mixing app I conceived, built and launched for dance performers. Upload up to five tracks, trim segments, arrange them on a timeline, add crossfades and export a performance-ready mix, backed by a credit-based wallet and Dodo Payments.",
   links=[("Visit rythmicbeats.me", "https://www.rythmicbeats.me/")] + ([("Product Hunt launch", CFG["product_hunt"])] if CFG.get("product_hunt") else []),
   S=[("Project overview", ["Rythmic Beats is a browser-based multitrack music-mixing application: users upload tracks, trim audio segments, create seamless transitions with crossfades and volume automation, and export performance-ready mixes."]),
@@ -110,7 +112,7 @@ def proj_row(p, i=0):
     return f'''<article class="proj"><div>{frame("proj-"+p["slug"]+".jpg", p["title"])}</div>
 <div class="pt"><span class="eyebrow">{e(p["cat"])}</span><h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p><a class="btn" href="/projects/{p["slug"]}.html">Read Case Study \u2192</a></div></article>'''
 IDS = [("rocket_launch", "Builder", "Rythmic Beats"), ("lightbulb", "Strategic Thinker", "Systems & business analysis"), ("groups", "People Person", "55+ stakeholders engaged"), ("photo_camera", "Creator", "Dance \u00b7 Photography \u00b7 Conversations")]
-strip = "".join(f'<div class="idc">{ic(a)}<div><b>{b}</b><small>{c}</small></div></div>' for a, b, c in IDS)
+strip = "".join(f'<div class="idc">{ic(a)}<div><b>{e(b)}</b><small>{e(c)}</small></div></div>' for a, b, c in IDS)
 pil = "".join(f'<article class="pill">{ic(i)}<h3>{t}</h3><p>{d}</p></article>' for i, t, d in [
  ("psychology", "Think", "Strategic thinking, curiosity, business understanding and problem-solving."),
  ("construction", "Build", "Initiative, ownership, entrepreneurship and execution."),
@@ -130,7 +132,7 @@ home = f'''
 <div class="g2"><article class="card">{ic("school")}<span class="eyebrow">2026 \u2013 present</span><h3>Masters\u2019 Union</h3><p>PGP in Technology &amp; Business Management, Young Leaders Cohort.</p></article>
 <article class="card">{ic("account_balance")}<span class="eyebrow">2023 \u2013 2026</span><h3>TAPMI</h3><p>BBA \u00b7 CGPA 8.4/10 \u00b7 Rank 22/189. Co-convenor, TAPMI Sustainability Committee.</p></article></div></section>
 <section class="tint"><div class="wrap sec"><span class="eyebrow">Experience</span><h2>Hands-On Ownership Across Teams</h2>
-<div class="g3">{"".join(exp_card(x, i) for i, x in enumerate(INTERN))}</div><p class="more">{arrow("Explore all internships", "/internships.html")}</p></div></section>
+<div class="g3">{"".join(exp_card(x, i) for i, x in enumerate(INTERN[:3]))}</div><p class="more">{arrow("Explore all internships", "/internships.html")}</p></div></section>
 <section class="wrap sec"><span class="eyebrow">Featured projects</span><h2>Things I\u2019ve Built &amp; Analysed</h2>
 {"".join(f'<div class="pc{" t" if i else ""}">{proj_row(p)}</div>' for i, p in enumerate(PROJ))}<p class="more">{arrow("View all projects", "/projects.html")}</p></section>
 <section class="tint"><div class="wrap sec split"><div><span class="eyebrow">Beyond work</span><h2>Because Life Happens Beyond the Workdesk.</h2><p>Movement, visual storytelling and unhurried conversations.</p>{arrow("Explore Beyond Work", "/beyond-work.html")}</div><div class="g3 bw">{bw}</div></div></section>
@@ -168,7 +170,7 @@ BR = [("Strategic Thinking", "Mapped Make in India\u2019s manufacturing challeng
  ("Problem Solving", "Identified 4 waste segregation triggers at Janwani using design thinking and empathy mapping.", "extension"),
  ("Communication", "Consultative selling at Wakefit: \u20b958L+ against a \u20b955L target.", "forum"),
  ("Stakeholder Management", "Engaged 55+ stakeholders across PMC, SWaCH, Janwani and communities.", "handshake"),
- ("Cross-functional Collaboration", "Coordinated with 30+ vendors and customers in EIKCAI\u2019s Founder\u2019s Office.", "hub"),
+ ("Cross-functional Collaboration", "Worked with marketing and social media teams at Anubhav, and coordinated 30+ vendors at EIKCAI.", "hub"),
  ("0\u20131 Execution", "Took Rythmic Beats from idea to a live product with payments and a wallet.", "rocket_launch"),
  ("Business Operations", "Sourcing, customer success and operations at EIKCAI.", "settings")]
 MV = [("bolt", "Entrepreneurial mindset", "Taking ideas from concept to a live product, as with Rythmic Beats."),
@@ -197,13 +199,19 @@ page("/beyond-work.html", "Beyond Work \u2014 Riya Aranake", "Dance, photography
 <section class="wrap sec"><span class="eyebrow">Gallery</span><h2>Moments</h2>{gal()}</section>''')
 
 # ---------- CONNECT ----------
-em = CFG.get("email", "")
-rows = "".join(f'<a class="card" href="{u}"><span class="eyebrow">{l}</span><br>{e(v)}</a>' for l, v, u in
-  [("Email", em, f"mailto:{em}")] * bool(em) + [("LinkedIn", "LinkedIn", CFG["linkedin"])] * bool(CFG.get("linkedin")) + [("Instagram", "Instagram", CFG["instagram"])] * bool(CFG.get("instagram")))
-form = f'''<form class="card" action="mailto:{em}" method="post" enctype="text/plain"><label>Name<input name="name" required></label><label>Email<input type="email" name="email" required></label>
-<label>Message<textarea name="message" rows="5" required></textarea></label><button class="btn" type="submit">Send Message</button></form>''' if em else ""
+em, li, ig, ep = (CFG.get(k, "") for k in ("email", "linkedin", "instagram", "form_endpoint"))
+def cc(icon, label, val, url, ext=False):
+    return f'<a class="card cc" href="{url}"{" target=_blank rel=noopener" if ext else ""}>{ic(icon)}<span class="eyebrow">{label}</span><b>{e(val)}</b></a>'
+rows = (cc("mail", "Professional email", em, f"mailto:{em}") if em else "") + (cc("work", "LinkedIn", li.replace("https://www.", ""), li, True) if li else "") + (cc("photo_camera", "Instagram", ig.rstrip("/").split("/")[-1], ig, True) if ig else "")
+if ep:
+    form = f'''<form class="card" id="cf" action="{e(ep)}" method="post" data-email="{e(em)}"><h2>Send a Note</h2><label>Your name<input name="name" required autocomplete="name"></label><label>Email address<input type="email" name="email" required autocomplete="email"></label>
+<label>Topic<select name="topic"><option>Internship / Full-Time Opportunity</option><option>Project or Venture Collaboration</option><option>Rythmic Beats Inquiry</option><option>Coffee Chat / Networking</option></select></label>
+<label>Message<textarea name="message" rows="5" required></textarea></label><input type="hidden" name="_subject" value="New message from your portfolio website"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<button class="btn" type="submit">Send Message \u2192</button><p id="cs" role="status" aria-live="polite"></p></form>'''
+else:
+    form = f'<div class="card"><h2>Send a Note</h2><p>The quickest way to reach me is email.</p><a class="btn" href="mailto:{em}?subject=Hello%20Riya">Write to me \u2192</a></div>' if em else ""
 page("/lets-connect.html", "Let\u2019s Connect \u2014 Riya Aranake", "Get in touch with Riya Aranake.", "/lets-connect.html",
- f'<section class="wrap ph1"><span class="eyebrow">Get in touch</span><h1>Have an Idea? <em>Let\u2019s Talk.</em></h1></section><section class="wrap sec split"><div class="stk">{rows}</div>{form}</section>')
+ f'<section class="wrap ph1"><span class="eyebrow">Get in touch</span><h1>Have an Idea? <em>Let\u2019s Talk.</em></h1><p class="lead">Whether it\u2019s a collaboration, an opportunity or a good conversation, I\u2019d love to hear from you.</p></section><section class="wrap sec split"><div class="stk">{rows}</div>{form}</section>')
 
 open(S + "/vercel.json", "w").write('{"cleanUrls":false}')
 print("built", len(os.listdir(S)), "items; resume:", RESUME)
