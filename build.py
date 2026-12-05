@@ -8,7 +8,7 @@ def img(n): return os.path.exists(f"{S}/img/{n}")
 e = html.escape
 
 NAV = [("Home", "/"), ("Internships", "/internships.html"), ("Projects", "/projects.html"),
-       ("About", "/about.html"), ("Beyond Work", "/beyond-work.html"), ("Let\u2019s Connect", "/lets-connect.html")]
+       ("Beyond Work", "/beyond-work.html"), ("About", "/about.html"), ("Let\u2019s Connect", "/lets-connect.html")]
 RB = '<a class="btn" href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else ""
 
 FX = (f'<a href="mailto:{CFG["email"]}">{CFG["email"]}</a>' if CFG.get("email") else "") + ('<a href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else "")

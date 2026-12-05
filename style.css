@@ -75,3 +75,4 @@ footer{border-radius:0;margin-top:0;border-top:1px solid rgba(201,154,84,.35)}
 @media(min-width:861px){.tlw{margin-left:96px;max-width:1040px}.tlb{grid-template-columns:minmax(0,1fr) 400px;gap:36px}.tlp{position:sticky;top:96px}}
 .tlp .ph{aspect-ratio:4/3;border-radius:20px;border:3px solid var(--gold);box-shadow:0 0 0 7px #F6EDE1,0 0 0 8px rgba(201,154,84,.6),0 10px 24px rgba(51,34,31,.12)}
 @media(min-width:861px){.tlw{margin-left:calc(max(0px,(100% - 1120px)/2) + 30px);margin-right:auto;max-width:1070px}}
+@media(min-width:1121px){.bar>.rt{transform:translateX(calc((100vw - 1120px)/2 - 8px))}}
