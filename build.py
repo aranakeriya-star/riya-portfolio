@@ -19,7 +19,7 @@ def page(path, title, desc, active, body):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head><body>
-<header><div class="wrap bar"><a class="logo" href="/">Riya.<i>\u2726</i></a><nav id="nav">{nav}</nav>
+<header><div class="wrap bar"><a class="logo logo-img" href="/" aria-label="Riya Aranake \u2014 Home"><img src="/img/logo-riya-aranake.png" alt="Riya Aranake" width="640" height="163"></a><nav id="nav">{nav}</nav>
 <div class="rt">{RB}<button id="mb" aria-label="Menu" aria-expanded="false">\u2630</button></div></div></header>
 <main>{body}</main>
 <footer><div class="wrap"><div class="fg"><div><a class="logo" href="/">Riya.<i>\u2726</i></a><p>Builder, business thinker and people person.</p></div>
