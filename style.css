@@ -70,3 +70,4 @@ footer{border-radius:0;margin-top:0;border-top:1px solid rgba(201,154,84,.35)}
 .proof{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.proof figure{margin:0}.proof .ph{border-radius:18px}.proof figcaption{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);font-weight:600;margin-top:10px}.ph.cert{aspect-ratio:1.414/1}.ph.cert>img{object-fit:contain;background:#fffaf4}@media(max-width:860px){.proof{grid-template-columns:1fr}}
 .proof .ph{aspect-ratio:1.414/1}
 .tl:before,.tl.n1:before{display:none}
+.proof{grid-template-columns:minmax(0,520px)}@media(max-width:860px){.proof{grid-template-columns:1fr}}
