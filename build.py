@@ -190,15 +190,17 @@ MV = [("bolt", "Entrepreneurial mindset", "Taking ideas from concept to a live p
 bring = f'<div class="wrap"><span class="eyebrow gold">Grounded strengths</span><h2>What I Bring <em>to the Table.</em></h2><div class="g4">{"".join(f"<article class=pill>{ic(i)}<h3>{e(a)}</h3><p>{e(b)}</p></article>" for a, b, i in BR)}</div></div>'
 # ---------- LEADERSHIP ----------
 LEAD = [
- dict(org="Sustainability Committee of TAPMI (SCOT)", role="Co-convenor", when="Feb\u201924 \u2013 Apr\u201926", loc="Bengaluru", icon="eco",
-  pts=["Led end-to-end execution of SustainShikhar 2.0, coordinating a 30-member cross-functional team across 5 events.", "Organised stakeholder engagement sessions with social entrepreneurs to promote sustainability awareness."]),
- dict(org="SEWA Club, Masters\u2019 Union", role="Core Team Member", when="Present", loc="Gurugram", icon="diversity_3",
+ dict(slug="sewa", org="SEWA Club, Masters\u2019 Union", role="Core Team Member", when="Present", loc="Gurugram", icon="diversity_3",
   pts=["Selected as a core team member to coordinate student-led initiatives and community engagement."]),
- dict(org="Voluntary Social Organization (VSO)", role="Social Impact", when="Aug\u201923 \u2013 Apr\u201926", loc="", icon="volunteer_activism",
+ dict(slug="google-frat", org="Google Fraternity, Masters\u2019 Union", role="Core Member", when="Present", loc="Gurugram", icon="groups",
+  pts=["Core member of the Google fraternity at Masters\u2019 Union.", "Won the Duo Dance category at the Inter-FRAT Competition (Sep\u201926), representing the fraternity."]),
+ dict(slug="scot", org="Sustainability Committee of TAPMI (SCOT)", role="Co-convenor", when="Feb\u201924 \u2013 Apr\u201926", loc="Bengaluru", icon="eco",
+  pts=["Led end-to-end execution of SustainShikhar 2.0, coordinating a 30-member cross-functional team across 5 events.", "Organised stakeholder engagement sessions with social entrepreneurs to promote sustainability awareness."]),
+ dict(slug="vso", org="Voluntary Social Organization (VSO)", role="Social Impact", when="Aug\u201923 \u2013 Apr\u201926", loc="", icon="volunteer_activism",
   pts=["Supported stakeholder engagement for 50+ visually impaired students through the Happy Festival.", "Organised and led street-mob performances during Utsaav to drive public awareness and engagement."]),
 ]
 ACH = [
- ("emoji_events", "Sep\u201926", "Won the Inter-FRAT Dance Competition at Masters\u2019 Union, outperforming inter-frat teams in dance and sports events."),
+ ("emoji_events", "Sep\u201926", "Won the Duo Dance category at the Inter-FRAT Competition at Masters\u2019 Union, representing the Google fraternity."),
  ("school", "Jan\u201926", "Awarded the \u20b937,500 Dr. Ramdas Pai Merit Scholarship; ranked 22nd among 189 students in the BBA programme."),
  ("grade", "Nov\u201925", "Achieved a perfect score (100/100) in the Sales Internship Course among a cohort of 189 students."),
  ("military_tech", "Jan\u201925", "Ranked 3rd in the Social Internship Course (91/100) among 189 students, earning an Outstanding Performance Award."),
@@ -211,7 +213,7 @@ CERT = [
 def ld_card(x):
     meta = " \u00b7 ".join(v for v in [x["when"], x["loc"]] if v)
     return f'''<article class="card ld"><div class="tlh"><div class="tlt"><span class="tile">{ic(x["icon"])}</span><div><h2>{e(x["org"])}</h2><p class="role">{e(x["role"])}</p></div></div><span class="chip">{ic("calendar_today")} {e(meta)}</span></div>
-<ul>{stack(x["pts"])}</ul></article>'''
+<div class="ldb"><ul>{stack(x["pts"])}</ul><div class="ldp">{frame("leadership-"+x["slug"]+"-1.jpg", "Photo", "")}{frame("leadership-"+x["slug"]+"-2.jpg", "Photo", "")}</div></div></article>'''
 def ach_card(a): return f'<article class="card ac">{ic(a[0])}<span class="eyebrow">{e(a[1])}</span><p>{e(a[2])}</p></article>'
 def cert_card(c): return f'<article class="card ac">{ic("workspace_premium")}<span class="eyebrow">{e(c[2])}</span><h3>{e(c[0])}</h3><p class="role">{e(c[1])}</p><p>{e(c[3])}</p></article>'
 page("/leadership.html", "Leadership & Achievements \u2014 Riya Aranake", "Leadership roles, positions of responsibility, awards and certifications of Riya Aranake.", "/leadership.html",
