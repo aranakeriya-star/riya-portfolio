@@ -8,7 +8,7 @@ def img(n): return os.path.exists(f"{S}/img/{n}")
 e = html.escape
 
 NAV = [("Home", "/"), ("Internships", "/internships.html"), ("Projects", "/projects.html"),
-       ("Beyond Work", "/beyond-work.html"), ("About", "/about.html"), ("Let\u2019s Connect", "/lets-connect.html")]
+       ("Leadership", "/leadership.html"), ("Beyond Work", "/beyond-work.html"), ("About", "/about.html"), ("Let\u2019s Connect", "/lets-connect.html")]
 RB = '<a class="btn" href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else ""
 
 FX = (f'<a href="mailto:{CFG["email"]}">{CFG["email"]}</a>' if CFG.get("email") else "") + ('<a href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else "")
@@ -188,6 +188,38 @@ MV = [("bolt", "Entrepreneurial mindset", "Taking ideas from concept to a live p
  ("forum", "Communication strengths", "Consultative selling at Wakefit and stakeholder engagement at Janwani."),
  ("explore", "Values & aspirations", "Curiosity, ownership and building useful things, growing as a business leader.")]
 bring = f'<div class="wrap"><span class="eyebrow gold">Grounded strengths</span><h2>What I Bring <em>to the Table.</em></h2><div class="g4">{"".join(f"<article class=pill>{ic(i)}<h3>{e(a)}</h3><p>{e(b)}</p></article>" for a, b, i in BR)}</div></div>'
+# ---------- LEADERSHIP ----------
+LEAD = [
+ dict(org="Sustainability Committee of TAPMI (SCOT)", role="Co-convenor", when="Feb\u201924 \u2013 Apr\u201926", loc="Bengaluru", icon="eco",
+  pts=["Led end-to-end execution of SustainShikhar 2.0, coordinating a 30-member cross-functional team across 5 events.", "Organised stakeholder engagement sessions with social entrepreneurs to promote sustainability awareness."]),
+ dict(org="SEWA Club, Masters\u2019 Union", role="Core Team Member", when="Present", loc="Gurugram", icon="diversity_3",
+  pts=["Selected as a core team member to coordinate student-led initiatives and community engagement."]),
+ dict(org="Voluntary Social Organization (VSO)", role="Social Impact", when="Aug\u201923 \u2013 Apr\u201926", loc="", icon="volunteer_activism",
+  pts=["Supported stakeholder engagement for 50+ visually impaired students through the Happy Festival.", "Organised and led street-mob performances during Utsaav to drive public awareness and engagement."]),
+]
+ACH = [
+ ("emoji_events", "Sep\u201926", "Won the Inter-FRAT Dance Competition at Masters\u2019 Union, outperforming inter-frat teams in dance and sports events."),
+ ("school", "Jan\u201926", "Awarded the \u20b937,500 Dr. Ramdas Pai Merit Scholarship; ranked 22nd among 189 students in the BBA programme."),
+ ("grade", "Nov\u201925", "Achieved a perfect score (100/100) in the Sales Internship Course among a cohort of 189 students."),
+ ("military_tech", "Jan\u201925", "Ranked 3rd in the Social Internship Course (91/100) among 189 students, earning an Outstanding Performance Award."),
+ ("groups", "Aug\u201924", "Represented TAPMI as a delegate at the Young Leaders\u2019 Summit, Vista 2024, hosted by IIM Bangalore."),
+]
+CERT = [
+ ("McKinsey Forward Exchange Program", "McKinsey & Company", "Dec\u201925", "Used SMART problem statements and structured, hypothesis-led estimation to analyse business case scenarios."),
+ ("Fundamentals of Digital Marketing", "Google Digital Garage", "May\u201923", "Built foundations in SEO, social media marketing, content marketing and digital analytics."),
+]
+def ld_card(x):
+    meta = " \u00b7 ".join(v for v in [x["when"], x["loc"]] if v)
+    return f'''<article class="card ld"><div class="tlh"><div class="tlt"><span class="tile">{ic(x["icon"])}</span><div><h2>{e(x["org"])}</h2><p class="role">{e(x["role"])}</p></div></div><span class="chip">{ic("calendar_today")} {e(meta)}</span></div>
+<ul>{stack(x["pts"])}</ul></article>'''
+def ach_card(a): return f'<article class="card ac">{ic(a[0])}<span class="eyebrow">{e(a[1])}</span><p>{e(a[2])}</p></article>'
+def cert_card(c): return f'<article class="card ac">{ic("workspace_premium")}<span class="eyebrow">{e(c[2])}</span><h3>{e(c[0])}</h3><p class="role">{e(c[1])}</p><p>{e(c[3])}</p></article>'
+page("/leadership.html", "Leadership & Achievements \u2014 Riya Aranake", "Leadership roles, positions of responsibility, awards and certifications of Riya Aranake.", "/leadership.html",
+ f'<section class="wrap ph1"><span class="eyebrow">Leadership &amp; recognition</span><h1>Leading Teams, <em>Earning Trust.</em></h1><p class="lead">Positions of responsibility, awards and recognition across TAPMI and Masters\u2019 Union.</p></section>'
+ f'<section class="wrap sec"><span class="eyebrow">Positions of responsibility</span><h2>Leadership &amp; Community</h2><div class="ldl">{"".join(ld_card(x) for x in LEAD)}</div></section>'
+ f'<section class="tint"><div class="wrap sec"><span class="eyebrow">Recognition</span><h2>Achievements &amp; Awards</h2><div class="g3 acg">{"".join(ach_card(a) for a in ACH)}</div></div></section>'
+ f'<section class="wrap sec"><span class="eyebrow">Learning</span><h2>Certifications</h2><div class="g3 acg cg">{"".join(cert_card(c) for c in CERT)}</div></section>')
+
 page("/about.html", "About \u2014 Riya Aranake", "Education, mindset and strengths of Riya Aranake.", "/about.html",
  f'''<section class="wrap ph1 two2"><div><span class="eyebrow">About me</span><h1>The Person Behind the <em>Ambition.</em></h1><p class="lead">Business student and builder with experience in entrepreneurship, Founder\u2019s Office, customer operations, corporate responsibility and social impact.</p></div><div>{frame("riya-about.jpg", "Riya", "arch")}</div></section>
 <section class="wrap sec"><h2>Education</h2><div class="g2"><article class="card">{ic("school")}<h3>Masters\u2019 Union</h3><p>PGP in Technology &amp; Business Management, Young Leaders Cohort (2026 \u2013 present).</p></article>
