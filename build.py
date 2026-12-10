@@ -37,7 +37,12 @@ def vid(slug, label):
 
 def frame(name, label, cls=""):
     # Placeholder always renders; a real image at /img/<name> covers it automatically (no code change, no rebuild).
-    return (f'<div class="ph ghost {cls}" role="img" aria-label="{e(label)}"><span>{e(label[:1])}</span>'
+    st = ""
+    if img(name):  # real photo present: match the frame to the photo's shape (clamped) so people are not cropped
+        from PIL import Image
+        w, h = Image.open(f"{S}/img/{name}").size
+        st = f' style="aspect-ratio:{min(max(w / h, 4 / 3), 2.0):.3f}"'
+    return (f'<div class="ph ghost {cls}"{st} role="img" aria-label="{e(label)}"><span>{e(label[:1])}</span>'
             f'<img src="/img/{name}" alt="{e(label)}" loading="lazy" onerror="this.remove()"></div>')
 
 # ---------- DATA (content source: Portfolio.docx + approved brief) ----------
