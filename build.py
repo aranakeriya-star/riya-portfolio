@@ -215,9 +215,14 @@ CERT = [
  ("McKinsey Forward Exchange Program", "McKinsey & Company", "Dec\u201925", "Used SMART problem statements and structured, hypothesis-led estimation to analyse business case scenarios."),
  ("Fundamentals of Digital Marketing", "Google Digital Garage", "May\u201923", "Built foundations in SEO, social media marketing, content marketing and digital analytics."),
 ]
+def lgo(x):
+    import os
+    f=f"{S}/img/logo-{x['slug']}.png"
+    if os.path.exists(f): return f'<span class="tile tilelogo"><img src="/img/logo-{x["slug"]}.png" alt="{e(x["org"])} logo" width="84" height="84"></span>'
+    return f'<span class="tile">{ic(x["icon"])}</span>'
 def ld_card(x):
     meta = " \u00b7 ".join(v for v in [x["when"], x["loc"]] if v)
-    return f'''<article class="card ld"><div class="tlh"><div class="tlt"><span class="tile">{ic(x["icon"])}</span><div><h2>{e(x["org"])}</h2><p class="role">{e(x["role"])}</p></div></div><span class="chip">{ic("calendar_today")} {e(meta)}</span></div>
+    return f'''<article class="card ld"><div class="tlh"><div class="tlt">{lgo(x)}<div><h2>{e(x["org"])}</h2><p class="role">{e(x["role"])}</p></div></div><span class="chip">{ic("calendar_today")} {e(meta)}</span></div>
 <div class="ldb"><ul>{stack(x["pts"])}</ul><div class="ldp">{frame("leadership-"+x["slug"]+"-1.jpg", "Photo", "")}{frame("leadership-"+x["slug"]+"-2.jpg", "Photo", "")}</div></div></article>'''
 def ach_card(a): return f'<article class="card ac">{ic(a[0])}<span class="eyebrow">{e(a[1])}</span><p>{e(a[2])}</p></article>'
 def cert_card(c): return f'<article class="card ac">{ic("workspace_premium")}<span class="eyebrow">{e(c[2])}</span><h3>{e(c[0])}</h3><p class="role">{e(c[1])}</p><p>{e(c[3])}</p></article>'
