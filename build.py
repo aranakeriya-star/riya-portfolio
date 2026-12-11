@@ -124,14 +124,14 @@ def exp_card(x, i=0): return f'<article class="card">{ic(EI[i % 4])}<span class=
 def proj_row(p, i=0):
     return f'''<article class="proj"><div>{frame("proj-"+p["slug"]+".jpg", p["title"], "thumb" if img("proj-"+p["slug"]+".jpg") else "")}</div>
 <div class="pt"><span class="eyebrow">{e(p["cat"])}</span><h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p><a class="btn" href="/projects/{p["slug"]}.html">Read Case Study \u2192</a></div></article>'''
-IDS = [("rocket_launch", "Builder", "Rythmic Beats"), ("lightbulb", "Strategic Thinker", "Systems & business analysis"), ("groups", "People Person", "55+ stakeholders engaged"), ("photo_camera", "Creator", "Dance \u00b7 Photography \u00b7 Conversations")]
+IDS = [("rocket_launch", "Builder", "Rythmic Beats"), ("lightbulb", "Strategic Thinker", "Systems & business analysis"), ("groups", "People Person", "55+ stakeholders engaged"), ("self_improvement", "Dancer \u0026 Athlete", "Dance \u00b7 Kho Kho")]
 strip = "".join(f'<div class="idc">{ic(a)}<div><b>{e(b)}</b><small>{e(c)}</small></div></div>' for a, b, c in IDS)
 pil = "".join(f'<article class="pill">{ic(i)}<h3>{t}</h3><p>{d}</p></article>' for i, t, d in [
  ("psychology", "Think", "Strategic thinking, curiosity, business understanding and problem-solving."),
  ("construction", "Build", "Initiative, ownership, entrepreneurship and execution."),
  ("diversity_3", "Connect", "Communication, collaboration, stakeholder engagement and people skills.")])
 who = f'<div class="wrap two"><div><span class="eyebrow gold">Who I am</span><h2>I think, build, and <em>connect.</em></h2><p>Strategy, execution and people are the three threads running through my work.</p><a class="lk gl" href="/about.html">Read My Story \u2192</a></div><div class="g3">{pil}</div></div>'
-bw = "".join(f'<div class="bwc{" off" if i == 1 else ""}">{frame(n, l, "tall")}<span>{l}</span></div>' for i, (n, l) in enumerate([("beyond-dance.jpg", "Dance"), ("beyond-photo.jpg", "Photography"), ("beyond-people.jpg", "Conversations")]))
+bw = "".join(f'<div class="bwc{" off" if i == 1 else ""}">{frame(n, l, "tall")}<span>{l}</span></div>' for i, (n, l) in enumerate([("beyond-dance.jpg", "Dance"), ("beyond-khokho.jpg", "Kho Kho")]))
 close = '<div class="wrap"><span class="eyebrow gold">Let\u2019s Connect</span><h2>Good things begin with <em>good conversations.</em></h2><p class="lead">Always open to conversations about business, strategy, early-stage ventures and meaningful collaborations.</p>' + btn("Let\u2019s Connect \u2192", "/lets-connect.html") + '</div>'
 home = f'''
 <section class="hero wrap"><div><span class="eyebrow">Builder \u00b7 Business thinker \u00b7 People person</span>
@@ -148,7 +148,7 @@ home = f'''
 <div class="g3">{"".join(exp_card(x, i) for i, x in enumerate(INTERN[:3]))}</div><p class="more">{arrow("Explore all internships", "/internships.html")}</p></div></section>
 <section class="wrap sec"><span class="eyebrow">Featured projects</span><h2>Things I\u2019ve Built &amp; Analysed</h2>
 {"".join(f'<div class="pc{" t" if i else ""}">{proj_row(p)}</div>' for i, p in enumerate(PROJ))}<p class="more">{arrow("View all projects", "/projects.html")}</p></section>
-<section class="tint"><div class="wrap sec split"><div><span class="eyebrow">Beyond work</span><h2>Because Life Happens Beyond the Workdesk.</h2><p>Movement, visual storytelling and unhurried conversations.</p>{arrow("Explore Beyond Work", "/beyond-work.html")}</div><div class="g3 bw">{bw}</div></div></section>
+<section class="tint"><div class="wrap sec split"><div><span class="eyebrow">Beyond work</span><h2>Because Life Happens Beyond the Workdesk.</h2><p>Dance and Kho Kho \u2014 the two things that keep me moving.</p>{arrow("Explore Beyond Work", "/beyond-work.html")}</div><div class="g3 bw b2">{bw}</div></div></section>
 {band(close, True)}'''
 page("/index.html", "Riya Aranake \u2014 Builder, Business Thinker, Connector", "Portfolio of Riya Aranake: business, strategy, Founder\u2019s Office experience, product building and case studies.", "/", home)
 
@@ -238,18 +238,21 @@ page("/about.html", "About \u2014 Riya Aranake", "Education, mindset and strengt
 <article class="card">{ic("account_balance")}<h3>TAPMI</h3><p>BBA (2023 \u2013 2026) \u00b7 CGPA 8.4/10 \u00b7 Rank 22/189 \u00b7 Co-convenor, TAPMI Sustainability Committee.</p></article></div>
 <div class="g4 mv">{"".join(f"<article class=card>{ic(i)}<h3>{e(a)}</h3><p>{e(b)}</p></article>" for i, a, b in MV)}</div></section>
 {band(bring)}
-<section class="wrap sec"><div class="split"><div><h2>Interests</h2><p>Dance, photography, creativity and meeting people.</p></div><div>{arrow("Explore Beyond Work", "/beyond-work.html")}</div></div></section>''')
+<section class="wrap sec"><div class="split"><div><h2>Interests</h2><p>Dance and Kho Kho.</p></div><div>{arrow("Explore Beyond Work", "/beyond-work.html")}</div></div></section>''')
 
 # ---------- BEYOND WORK ----------
 def pf(n, l, cap, rot): return f'<figure class="pol st {rot}">{frame(n, l, "sq")}<figcaption>{cap}</figcaption></figure>'
-def bart(k, t, txt, media, flip=False, tint=False):
-    return f'<article class="bwa{" flip" if flip else ""}{" pc" if tint else ""}"><div class="bwm">{media}</div><div><span class="eyebrow">{k}</span><h2>{t}</h2><p>{txt}</p></div></article>'
+def bart(k, t, txt, media, flip=False, tint=False, extra=""):
+    return f'<article class="bwa{" flip" if flip else ""}{" pc" if tint else ""}"><div class="bwm">{media}</div><div><span class="eyebrow">{k}</span><h2>{t}</h2><p>{txt}</p>{extra}</div></article>'
 def gal(): return '<div class="g3 gal">' + "".join(frame(f"gallery-{i:02d}.jpg", "Photograph", "sq") for i in range(1, 7)) + "</div>"
-page("/beyond-work.html", "Beyond Work \u2014 Riya Aranake", "Dance, photography and conversations.", "/beyond-work.html",
+DI = CFG.get("dance_instagram", ""); YT = CFG.get("youtube", "")
+DANCE_X = '<blockquote class="bwq">\u201cI don\u2019t see dance as a hobby, or even just a passion. It defines who I am. Without dance, Riya as a person would be incomplete.\u201d</blockquote>' + \
+  '<p class="bwl">' + (f'<a class="btn" href="{DI}" target="_blank" rel="noopener">Follow my dance page on Instagram \u2197</a>' if DI else "") + (f'<a class="btn alt" href="{YT}" target="_blank" rel="noopener">Watch my performances \u2197</a>' if YT else "") + '</p>'
+page("/beyond-work.html", "Beyond Work \u2014 Riya Aranake", "Dance and Kho Kho \u2014 the personal side of Riya Aranake.", "/beyond-work.html",
  f'''<section class="wrap ph1"><span class="eyebrow">Personal side</span><h1>Because Life Happens <em>Beyond the Workdesk.</em></h1><p class="lead">The interests that keep me curious, expressive and grounded.</p></section>
-<section class="wrap sec bws">{bart("01 \u00b7 Movement", "Dance", "Classical dance and performance, and the reason Rythmic Beats exists.", pf("beyond-dance-1.jpg", "Dance", "Rhythm &amp; discipline", "r1") + pf("beyond-dance-2.jpg", "Dance", "On stage", "r2"))}
-{bart("02 \u00b7 Through my lens", "Photography", "Noticing light, framing and small human moments.", pf("beyond-photo.jpg", "Photography", "Framing everyday stories", "r3"), True, True)}
-{bart("03 \u00b7 Connection", "People &amp; Conversations", "Meeting people, exchanging ideas and exploring new experiences.", frame("beyond-people.jpg", "Conversations", ""))}</section>
+<section class="wrap sec bws">{bart("01 \u00b7 Movement", "Dance", "Dance is not a hobby for me. It is who I am. Trained in classical dance and a performer on many stages, I have spent years finding myself in rhythm, expression and discipline \u2014 and it is also the reason Rythmic Beats exists.", pf("beyond-dance-1.jpg", "Dance", "Rhythm &amp; discipline", "r1") + pf("beyond-dance-2.jpg", "Dance", "On stage", "r2"), extra=DANCE_X)}
+{bart("02 \u00b7 On the field", "Kho Kho", "I play Kho Kho, a fast, strategic team sport that keeps me agile, alert and in sync with my team.", pf("beyond-khokho-1.jpg", "Kho Kho", "On the field", "r3"), True, True)}
+</section>
 <section class="wrap sec"><span class="eyebrow">Gallery</span><h2>Moments</h2>{gal()}</section>''')
 
 # ---------- CONNECT ----------
