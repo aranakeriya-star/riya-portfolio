@@ -22,3 +22,50 @@ if(!rm){var vel=cur-last;last=cur;rot+=((Math.max(-16,Math.min(16,vel*-1.2)))-ro
 if(Math.abs(d)>.3||Math.abs(rot)>.3){requestAnimationFrame(step)}else{run=false;im.style.transform='';}}
 function go(){calc();if(!run){run=true;requestAnimationFrame(step)}}
 addEventListener('scroll',go,{passive:true});addEventListener('resize',go);addEventListener('load',go);go();})();
+
+/* Ringing ghungroos scattered down every page: click / tap / press Enter to ring */
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var box=document.createElement('div');box.id='gdeco';box.setAttribute('aria-label','Decorative ghungroos');document.body.appendChild(box);
+var AC=window.AudioContext||window.webkitAudioContext,ctx=null;
+function ring(seed){
+ if(!AC)return;try{ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();}catch(e){return}
+ var base=2300+seed*700,t0=ctx.currentTime+.01,n=7+Math.floor(Math.random()*4);
+ var master=ctx.createGain();master.gain.value=.16;master.connect(ctx.destination);
+ for(var k=0;k<n;k++){
+  var t=t0+k*.045+Math.random()*.03,vol=Math.max(.15,1-k*.09);
+  [1,2.41,3.93,5.8].forEach(function(m,i){
+   var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+   o.frequency.value=base*m*(1+(Math.random()-.5)*.04);
+   var peak=vol*[.55,.35,.22,.12][i],dur=.55-.07*i;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+   o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
+  });
+ }
+}
+function make(i,x,y,w){
+ var b=document.createElement('button');b.type='button';b.className='gd';b.setAttribute('aria-label','Ring the ghungroo');b.title='Ring me';
+ b.style.cssText='left:'+x+';top:'+y+'px;width:'+w+'px;--d:'+(i*.7).toFixed(1)+'s;--s:'+(Math.random()*.4+.8).toFixed(2);
+ var im=new Image();im.src='/img/ghungroo.png';im.alt='';im.draggable=false;b.appendChild(im);
+ var seed=Math.random();
+ b.addEventListener('click',function(){
+  ring(seed);b.classList.remove('ringing');void b.offsetWidth;b.classList.add('ringing');
+  if(navigator.vibrate){try{navigator.vibrate([18,30,14])}catch(e){}}
+ });
+ b.addEventListener('animationend',function(e){if(e.animationName==='gdring')b.classList.remove('ringing')});
+ return b;
+}
+function layout(){
+ box.innerHTML='';var H=document.documentElement.scrollHeight,W=innerWidth,small=W<760;
+ box.style.height=H+'px';
+ var gap=small?1100:850,w=small?26:56,count=Math.min(9,Math.floor((H-300)/gap)),i=0;
+ for(var y=260;i<count;y+=gap,i++){
+  var left=i%2===0,jit=((i*37)%60);
+  var x=left?(small?'0px':'calc(max(10px,(100% - 1120px)/2 - 70px))'):(small?'calc(100% - '+(w+8)+'px)':'calc(min(100% - '+(w+10)+'px,(100% + 1120px)/2 + 24px))');
+  box.appendChild(make(i,x,y+jit,w));
+ }
+}
+var t;function later(){clearTimeout(t);t=setTimeout(layout,200)}
+layout();addEventListener('load',layout);addEventListener('resize',later);
+if(window.ResizeObserver)new ResizeObserver(later).observe(document.body);
+})();

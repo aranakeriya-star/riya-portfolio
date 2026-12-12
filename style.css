@@ -95,3 +95,16 @@ footer{position:relative}footer:before{content:"";position:absolute;left:0;right
 .eyebrow:before{content:"";display:inline-block;width:22px;height:2px;margin-right:9px;vertical-align:middle;background:var(--goldg);border-radius:2px}
 .tint,.band{border-image:var(--goldg) 1}
 .bwq{border-image:linear-gradient(180deg,#F3CD6E,#9A6200) 1}
+/* ringing ghungroos */
+#gdeco{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:4;overflow:hidden}
+.gd{position:absolute;margin:0;padding:6px;border:0;background:none;cursor:pointer;pointer-events:auto;transform-origin:50% 0;-webkit-tap-highlight-color:transparent;animation:gdsway calc(4s*var(--s)) ease-in-out var(--d) infinite}
+.gd:before{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:90px;margin-left:-.75px;background:linear-gradient(#0000,var(--gold));pointer-events:none}
+.gd img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 5px rgba(51,34,31,.25));-webkit-user-drag:none;user-select:none}
+.gd:hover,.gd:focus-visible{animation:gdhover .45s ease-in-out infinite;outline:none}
+.gd.ringing{animation:gdring 1.4s cubic-bezier(.3,.6,.4,1) 1}
+@keyframes gdsway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes gdhover{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes gdring{0%{transform:rotate(0)}12%{transform:rotate(26deg)}26%{transform:rotate(-22deg)}40%{transform:rotate(16deg)}54%{transform:rotate(-11deg)}68%{transform:rotate(6deg)}82%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.gd{animation:none}.gd:hover,.gd:focus-visible{animation:none}.gd.ringing{animation:gdring 1.4s 1}}
+@media print{#gdeco{display:none}}
+@media(max-width:759px){.gd{padding:4px}.gd:before{display:none}}
