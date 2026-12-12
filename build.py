@@ -244,7 +244,12 @@ page("/about.html", "About \u2014 Riya Aranake", "Education, mindset and strengt
 def pf(n, l, cap, rot): return f'<figure class="pol st {rot}">{frame(n, l, "sq")}<figcaption>{cap}</figcaption></figure>'
 def bart(k, t, txt, media, flip=False, tint=False, extra=""):
     return f'<article class="bwa{" flip" if flip else ""}{" pc" if tint else ""}"><div class="bwm">{media}</div><div><span class="eyebrow">{k}</span><h2>{t}</h2><p>{txt}</p>{extra}</div></article>'
-def gal(): return '<div class="g3 gal">' + "".join(frame(f"gallery-{i:02d}.jpg", "Photograph", "sq") for i in range(1, 7)) + "</div>"
+def gal():
+    n = 0
+    while img(f"gallery-{n + 1:02d}.jpg"): n += 1
+    total = max(6, n)
+    wides = [1, 3][:(-n) % 3]  # wide photos (spanning two columns) keep every row full
+    return '<div class="g3 gal">' + "".join(frame(f"gallery-{i:02d}.jpg", "Photograph", "sq" + (" w2" if i in wides else "")) for i in range(1, total + 1)) + "</div>"
 DI = CFG.get("dance_instagram", ""); YT = CFG.get("youtube", "")
 DANCE_X = '<blockquote class="bwq">\u201cI don\u2019t see dance as a hobby, or even just a passion. It defines who I am. Without dance, Riya as a person would be incomplete.\u201d</blockquote>' + \
   '<p class="bwl">' + (f'<a class="btn" href="{DI}" target="_blank" rel="noopener">Follow my dance page on Instagram \u2197</a>' if DI else "") + (f'<a class="btn alt" href="{YT}" target="_blank" rel="noopener">Watch my performances \u2197</a>' if YT else "") + '</p>'
