@@ -38,7 +38,7 @@ def vid(slug, label):
 def frame(name, label, cls=""):
     # Placeholder always renders; a real image at /img/<name> covers it automatically (no code change, no rebuild).
     st = ""
-    if img(name):  # real photo present: match the frame to the photo's shape (clamped) so people are not cropped
+    if img(name) and "arch" not in cls:  # real photo present: match the frame to the photo's shape (clamped) so people are not cropped
         from PIL import Image
         w, h = Image.open(f"{S}/img/{name}").size
         st = f' style="aspect-ratio:{min(max(w / h, 4 / 3), 2.0):.3f}"'
