@@ -135,7 +135,7 @@ pil = "".join(f'<article class="pill">{ic(i)}<h3>{t}</h3><p>{d}</p></article>' f
  ("construction", "Build", "Initiative, ownership, entrepreneurship and execution."),
  ("diversity_3", "Connect", "Communication, collaboration, stakeholder engagement and people skills.")])
 who = f'<div class="wrap two"><div><span class="eyebrow gold">Who I am</span><h2>I think, build, and <em>connect.</em></h2><p>Strategy, execution and people are the three threads running through my work.</p><a class="lk gl" href="/about.html">Read My Story \u2192</a></div><div class="g3">{pil}</div></div>'
-bw = "".join(f'<div class="bwc{" off" if i == 1 else ""}">{frame(n, l, "tall")}<span>{l}</span></div>' for i, (n, l) in enumerate([("beyond-dance.jpg", "Dance"), ("beyond-khokho.jpg", "Kho Kho")]))
+bw = "".join(f'<div class="bwc{" off" if i == 1 else ""}">{frame(n, l, "tall" + (" nat" if n == "beyond-khokho.jpg" else " polsq"))}<span>{l}</span></div>' for i, (n, l) in enumerate([("beyond-dance.jpg", "Dance"), ("beyond-khokho.jpg", "Kho Kho")]))
 close = '<div class="wrap"><span class="eyebrow gold">Let\u2019s Connect</span><h2>Good things begin with <em>good conversations.</em></h2><p class="lead">Always open to conversations about business, strategy, early-stage ventures and meaningful collaborations.</p>' + btn("Let\u2019s Connect \u2192", "/lets-connect.html") + '</div>'
 home = f'''
 <section class="hero wrap"><div><span class="eyebrow">Builder \u00b7 Business thinker \u00b7 People person</span>
