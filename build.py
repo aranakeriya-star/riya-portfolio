@@ -9,14 +9,25 @@ e = html.escape
 
 NAV = [("Home", "/"), ("Internships", "/internships.html"), ("Projects", "/projects.html"),
        ("Leadership", "/leadership.html"), ("Beyond Work", "/beyond-work.html"), ("About", "/about.html"), ("Let\u2019s Connect", "/lets-connect.html")]
+SITE = "https://riya-aranake-portfolio-pi.vercel.app"
 RB = '<a class="btn" href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else ""
 
 FX = (f'<a href="mailto:{CFG["email"]}">{CFG["email"]}</a>' if CFG.get("email") else "") + ('<a href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else "")
 def page(path, title, desc, active, body):
-    nav = "".join(f'<a href="{u}"{" aria-current=page" if u == active else ""}>{n}</a>' for n, u in NAV) + ('<a class="nr" href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else "")
+    def _a(n, u, cls=""): return f'<a href="{u}"{" aria-current=page" if u == active else ""}{cls}>{n}</a>'
+    GROUPS = [("Home", "/", []), ("Experience", "/internships.html", [("Internships", "/internships.html"), ("Leadership", "/leadership.html")]),
+              ("Projects", "/projects.html", []), ("About", "/about.html", [("About me", "/about.html"), ("Beyond Work", "/beyond-work.html")]),
+              ("Let\u2019s Connect", "/lets-connect.html", [])]
+    nav = ""
+    for n, u, kids in GROUPS:
+        if not kids: nav += _a(n, u)
+        else:
+            on = any(k == active for _, k in kids)
+            nav += f'<div class="dd"><a href="{u}"{" aria-current=page" if on else ""}>{n} <i aria-hidden="true">\u25be</i></a><div class="ddm">' + "".join(_a(kn, ku) for kn, ku in kids) + '</div></div>'
+    nav += ('<a class="nr" href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else "")
     foot = "".join(f'<a href="{u}">{n}</a>' for n, u in NAV)
     out = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Riya Aranake"><meta property="og:url" content="{SITE}{path if path != '/index.html' else '/'}"><meta property="og:image" content="{SITE}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/img/og.jpg"><meta name="theme-color" content="#F4EDE0"><link rel="canonical" href="{SITE}{path if path != '/index.html' else '/'}"><link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head><body>
 <header><div class="wrap bar"><a class="logo logo-img" href="/" aria-label="Riya Aranake \u2014 Home"><img src="/img/logo-riya-aranake.png" alt="Riya Aranake" width="640" height="163"></a><nav id="nav">{nav}</nav>
@@ -24,7 +35,7 @@ def page(path, title, desc, active, body):
 <main>{body}</main>
 <footer><div class="wrap"><div class="fg"><div><a class="logo" href="/">Riya.<i>\u2726</i></a><p>Builder, business thinker and people person.</p></div>
 <div class="fl">{foot}{FX}</div></div><p class="sm">\u00a9 2026 Riya Aranake \u00b7 Think \u2022 Build \u2022 Connect</p></div></footer>
-<button id="top" type="button" aria-label="Back to top">\u2191</button><script src="/site.js"></script></body></html>'''
+<button id="top" type="button" aria-label="Back to top">\u2191</button><div id="sp" aria-hidden="true"></div><script src="/site.js"></script><script defer src="/_vercel/insights/script.js"></script></body></html>'''
     p = S + path
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(out)
@@ -137,13 +148,16 @@ pil = "".join(f'<article class="pill">{ic(i)}<h3>{t}</h3><p>{d}</p></article>' f
 who = f'<div class="wrap two"><div><span class="eyebrow gold">Who I am</span><h2>I think, build, and <em>connect.</em></h2><p>Strategy, execution and people are the three threads running through my work.</p><a class="lk gl" href="/about.html">Read My Story \u2192</a></div><div class="g3">{pil}</div></div>'
 bw = "".join(f'<div class="bwc{" off" if i == 1 else ""}">{frame(n, l, "tall polsq")}<span>{l}</span></div>' for i, (n, l) in enumerate([("beyond-dance.jpg", "Dance"), ("beyond-khokho.jpg", "Kho Kho")]))
 close = '<div class="wrap"><span class="eyebrow gold">Let\u2019s Connect</span><h2>Good things begin with <em>good conversations.</em></h2><p class="lead">Always open to conversations about business, strategy, early-stage ventures and meaningful collaborations.</p>' + btn("Let\u2019s Connect \u2192", "/lets-connect.html") + '</div>'
+MQ = "".join(f"<span>{x}</span>" for x in ['Founder, Rythmic Beats', '₹58L+ sales at Wakefit', '55+ stakeholders engaged', 'Kathak diploma', 'Kho Kho · National School Games', 'Inter-FRAT dance winner', 'Co-convenor, TAPMI Sustainability Committee', '30+ vendors negotiated'])
+marq = f'<div class="mq" aria-label="Highlights"><div class="mqt">{MQ}{MQ}</div></div>'
 home = f'''
 <section class="hero wrap"><div><span class="eyebrow">Builder \u00b7 Business thinker \u00b7 People person</span>
-<h1>Hi, I\u2019m <em>Riya.</em></h1><p class="lead">A <em>builder</em> at heart, a <em>people person</em> by nature, and a <em>creator</em> in many forms.</p>
+<h1>Hi, I\u2019m <em>Riya.</em></h1><p class="lead hook">I build products, sell with empathy and bring people together \u2014 now heading into the world of <em>luxury &amp; premium brands.</em></p>
 <svg class="brush" viewBox="0 0 200 12" aria-hidden="true"><path d="M2 9.5C52 3.5 130 2.5 198 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
 <div class="cta">{btn("Explore My Journey \u2192", "/internships.html")}{btn("View Projects", "/projects.html", True)}</div></div>
 <div class="collage">{frame("riya.jpg", "Riya", "arch")}{polaroid("collage-ideas.jpg", "Building Ideas", "p1")}{polaroid("collage-dance.jpg", "Dance", "p2")}{polaroid("collage-lens.jpg", "Through My Lens", "p3")}</div>
 <div class="strip">{strip}</div></section>
+{marq}
 {band(who)}
 <section class="wrap sec"><span class="eyebrow">Education</span><h2>Foundations in Business, Strategy &amp; Leadership</h2>
 <div class="g2"><article class="card">{ic("school")}<span class="eyebrow">2026 \u2013 present</span><h3>Masters\u2019 Union</h3><p>PGP in Technology &amp; Business Management, Young Leaders Cohort.</p></article>
@@ -281,3 +295,7 @@ page("/lets-connect.html", "Let\u2019s Connect \u2014 Riya Aranake", "Get in tou
 
 open(S + "/vercel.json", "w").write('{"cleanUrls":false}')
 print("built", len(os.listdir(S)), "items; resume:", RESUME)
+
+_urls = ["/", "/internships.html", "/projects.html", "/leadership.html", "/beyond-work.html", "/about.html", "/lets-connect.html"] + [f"/projects/{f}" for f in sorted(os.listdir(S + "/projects")) if f.endswith(".html")]
+open(S + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in _urls) + "</urlset>")
+open(S + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

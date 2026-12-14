@@ -23,3 +23,22 @@ if(Math.abs(d)>.3||Math.abs(rot)>.3){requestAnimationFrame(step)}else{run=false;
 function go(){calc();if(!run){run=true;requestAnimationFrame(step)}}
 addEventListener('scroll',go,{passive:true});addEventListener('resize',go);addEventListener('load',go);go();})();
 
+
+/* progress bar */
+(function(){var b=document.getElementById('sp');if(!b)return;function u(){var h=document.documentElement.scrollHeight-innerHeight;b.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
+/* stagger children */
+document.querySelectorAll('.g2,.g3,.g4').forEach(function(g){Array.prototype.forEach.call(g.children,function(c,i){c.style.setProperty('--i',i)})});
+/* count-up numbers */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var els=document.querySelectorAll('.stat,.idc small,.idc b');var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);run(x.target)})},{threshold:.4});
+function run(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,list=[];while(n=w.nextNode())list.push(n);
+list.forEach(function(t){var m=t.nodeValue.match(/\d[\d,]*(\.\d+)?/);if(!m)return;var full=t.nodeValue,num=parseFloat(m[0].replace(/,/g,'')),dec=(m[1]||'').length,idx=m.index,pre=full.slice(0,idx),post=full.slice(idx+m[0].length),st=null;
+function f(ts){if(!st)st=ts;var p=Math.min(1,(ts-st)/1100),e=1-Math.pow(1-p,3),v=num*e;t.nodeValue=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-IN').replace(/,/g,m[0].indexOf(',')>-1?',':''))+post;if(p<1)requestAnimationFrame(f);else t.nodeValue=full}
+t.nodeValue=pre+'0'+post;requestAnimationFrame(f)})}
+els.forEach(function(e){io.observe(e)})})();
+/* hero parallax */
+(function(){var h=document.querySelector('.hero');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(hover: none)').matches)return;
+var c=h.querySelector('.collage');if(!c)return;var kids=[].slice.call(c.children),depth=[6,-14,-22,-18];
+h.addEventListener('mousemove',function(e){var r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+kids.forEach(function(k,i){var d=depth[i]||-10;k.style.translate=(x*d).toFixed(1)+'px '+(y*d).toFixed(1)+'px'})});
+h.addEventListener('mouseleave',function(){kids.forEach(function(k){k.style.translate='0 0'})})})();
