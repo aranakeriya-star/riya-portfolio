@@ -38,10 +38,14 @@ def vid(slug, label):
 def frame(name, label, cls=""):
     # Placeholder always renders; a real image at /img/<name> covers it automatically (no code change, no rebuild).
     st = ""
-    if img(name) and "arch" not in cls and "polsq" not in cls:  # real photo present: match the frame to the photo's shape (clamped) so people are not cropped
+    if img(name) and "arch" not in cls and "polsq" not in cls and "nat" not in cls:  # real photo present: match the frame to the photo's shape (clamped) so people are not cropped
         from PIL import Image
         w, h = Image.open(f"{S}/img/{name}").size
         st = f' style="aspect-ratio:{min(max(w / h, 4 / 3), 2.0):.3f}"'
+    if img(name) and "nat" in cls:
+        from PIL import Image
+        w, h = Image.open(f"{S}/img/{name}").size
+        st = f' style="aspect-ratio:{w}/{h}"'
     return (f'<div class="ph ghost {cls}"{st} role="img" aria-label="{e(label)}"><span>{e(label[:1])}</span>'
             f'<img src="/img/{name}" alt="{e(label)}" loading="lazy" onerror="this.remove()"></div>')
 
@@ -241,7 +245,7 @@ page("/about.html", "About \u2014 Riya Aranake", "Education, mindset and strengt
 <section class="wrap sec"><div class="split"><div><h2>Interests</h2><p>Dance and Kho Kho.</p></div><div>{arrow("Explore Beyond Work", "/beyond-work.html")}</div></div></section>''')
 
 # ---------- BEYOND WORK ----------
-def pf(n, l, cap, rot): return f'<figure class="pol st {rot}">{frame(n, l, "sq")}<figcaption>{cap}</figcaption></figure>'
+def pf(n, l, cap, rot, fc="sq"): return f'<figure class="pol st {rot}">{frame(n, l, fc)}<figcaption>{cap}</figcaption></figure>'
 def bart(k, t, txt, media, flip=False, tint=False, extra=""):
     return f'<article class="bwa{" flip" if flip else ""}{" pc" if tint else ""}"><div class="bwm">{media}</div><div><span class="eyebrow">{k}</span><h2>{t}</h2><p>{txt}</p>{extra}</div></article>'
 def gal():
@@ -256,7 +260,7 @@ DANCE_X = '<blockquote class="bwq">\u201cI don\u2019t see dance as a hobby, or e
 page("/beyond-work.html", "Beyond Work \u2014 Riya Aranake", "Dance and Kho Kho \u2014 the personal side of Riya Aranake.", "/beyond-work.html",
  f'''<section class="wrap ph1"><span class="eyebrow">Personal side</span><h1>Because Life Happens <em>Beyond the Workdesk.</em></h1><p class="lead">The interests that keep me curious, expressive and grounded.</p></section>
 <section class="wrap sec bws">{bart("01 \u00b7 Movement", "Dance", "Dance is not a hobby for me. It is who I am. Trained in classical dance and a performer on many stages, I have spent years finding myself in rhythm, expression and discipline \u2014 and it is also the reason Rythmic Beats exists.", pf("beyond-dance-1.jpg", "Dance", "On stage", "r1") + pf("beyond-dance-2.jpg", "Dance", "Rhythm &amp; discipline", "r2"), extra=DANCE_X)}
-{bart("02 \u00b7 On the field", "Kho Kho", "I play Kho Kho, a fast, strategic team sport that keeps me agile, alert and in sync with my team.", pf("beyond-khokho-1.jpg", "Kho Kho", "65th National School Games · Kho-Kho U17", "r3"), True, True)}
+{bart("02 \u00b7 On the field", "Kho Kho", "I play Kho Kho, a fast, strategic team sport that keeps me agile, alert and in sync with my team.", pf("beyond-khokho-1.jpg", "Kho Kho", "65th National School Games · Kho-Kho U17", "r3", "nat"), True, True)}
 </section>
 <section class="wrap sec"><span class="eyebrow">Gallery</span><h2>Moments</h2>{gal()}</section>''')
 
