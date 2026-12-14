@@ -135,11 +135,17 @@ def band(inner, close=False):
     return wave("iv", "wine", W1) + f'<section class="band{" close" if close else ""}">{inner}</section>' + ("" if close else wave("wine", "iv", W2))
 def polaroid(n, l, pos): return f'<figure class="pol {pos}">{frame(n, l, "sq polsq")}<figcaption>{l}</figcaption></figure>'
 EI = ["work_history", "storefront", "diversity_1", "science"]
+def exp_link(x, i=0):
+    slug = re.sub(r"[^a-z0-9]+", "-", x["co"].split()[0].lower()).strip("-")
+    return f'<a class="card xl" href="/internships.html#{slug}">{ic(EI[i % 4])}<span class="eyebrow">{e(x["when"])}</span><h3>{e(x["co"])}</h3><p class="role">{e(x["role"])}</p><p class="stat">{e(x["stat"])}</p><span class="lk">Read more \u2192</span></a>'
 def exp_card(x, i=0): return f'<article class="card">{ic(EI[i % 4])}<span class="eyebrow">{e(x["when"])}</span><h3>{e(x["co"])}</h3><p class="role">{e(x["role"])}</p><p class="stat">{e(x["stat"])}</p></article>'
+ONE = {"rythmic-beats": "A browser-based music-mixing web app for dance performers and creators.", "eikcai": "Founder\u2019s Office work at an astro and demi-fine jewellery startup."}
+def proj_link(p):
+    return f'<a class="card xl" href="/projects/{p["slug"]}.html"><span class="eyebrow">{e(p["cat"])}</span><h3>{e(p["title"])}</h3><p>{e(ONE.get(p["slug"], p["desc"][:90]))}</p><span class="lk">Read case study \u2192</span></a>'
 def proj_row(p, i=0):
     return f'''<article class="proj"><div>{frame("proj-"+p["slug"]+".jpg", p["title"], "thumb" if img("proj-"+p["slug"]+".jpg") else "")}</div>
 <div class="pt"><span class="eyebrow">{e(p["cat"])}</span><h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p><a class="btn" href="/projects/{p["slug"]}.html">Read Case Study \u2192</a></div></article>'''
-IDS = [("rocket_launch", "Builder", "Rythmic Beats"), ("lightbulb", "Strategic Thinker", "Systems & business analysis"), ("groups", "People Person", "55+ stakeholders engaged"), ("self_improvement", "Dancer \u0026 Athlete", "Dance \u00b7 Kho Kho")]
+IDS = [("rocket_launch", "Builder", "Rythmic Beats"), ("lightbulb", "Strategic Thinker", "Systems & business analysis"), ("groups", "People Person", "55+ stakeholders engaged"), ("self_improvement", "Dancer \u0026 Athlete", "Kathak dancer \u00b7 Kho Kho")]
 strip = "".join(f'<div class="idc">{ic(a)}<div><b>{e(b)}</b><small>{e(c)}</small></div></div>' for a, b, c in IDS)
 pil = "".join(f'<article class="pill">{ic(i)}<h3>{t}</h3><p>{d}</p></article>' for i, t, d in [
  ("psychology", "Think", "Strategic thinking, curiosity, business understanding and problem-solving."),
@@ -159,13 +165,13 @@ home = f'''
 <div class="strip">{strip}</div></section>
 {marq}
 {band(who)}
-<section class="wrap sec"><span class="eyebrow">Education</span><h2>Foundations in Business, Strategy &amp; Leadership</h2>
-<div class="g2"><article class="card">{ic("school")}<span class="eyebrow">2026 \u2013 present</span><h3>Masters\u2019 Union</h3><p>PGP in Technology &amp; Business Management, Young Leaders Cohort.</p></article>
+<section class="wrap sec"><span class="eyebrow">Education</span><h2>Where I Learned to Think, Lead &amp; <em>Build.</em></h2>
+<div class="g2"><article class="card">{ic("school")}<span class="eyebrow">2026 \u2013 present</span><h3>Masters\u2019 Union</h3><p>PGP in Technology &amp; Business Management, Young Leaders Cohort \u00b7 Member, SEWA Club.</p></article>
 <article class="card">{ic("account_balance")}<span class="eyebrow">2023 \u2013 2026</span><h3>TAPMI</h3><p>BBA \u00b7 CGPA 8.4/10 \u00b7 Rank 22/189. Co-convenor, TAPMI Sustainability Committee.</p></article></div></section>
 <section class="tint"><div class="wrap sec"><span class="eyebrow">Experience</span><h2>Hands-On Ownership Across Teams</h2>
-<div class="g3">{"".join(exp_card(x, i) for i, x in enumerate(INTERN[:3]))}</div><p class="more">{arrow("Explore all internships", "/internships.html")}</p></div></section>
+<div class="g2">{"".join(exp_link(x, i) for i, x in enumerate(INTERN[:2]))}</div><p class="more">{arrow("Explore all internships", "/internships.html")}</p></div></section>
 <section class="wrap sec"><span class="eyebrow">Featured projects</span><h2>Things I\u2019ve Built &amp; Analysed</h2>
-{"".join(f'<div class="pc{" t" if i else ""}">{proj_row(p)}</div>' for i, p in enumerate(PROJ))}<p class="more">{arrow("View all projects", "/projects.html")}</p></section>
+<div class="g2">{"".join(proj_link(p) for p in PROJ[:2])}</div><p class="more">{arrow("View all projects", "/projects.html")}</p</p></section>
 <section class="tint"><div class="wrap sec split"><div><span class="eyebrow">Beyond work</span><h2>Because Life Happens Beyond the Workdesk.</h2><p>Dance and Kho Kho \u2014 the two things that keep me moving.</p>{arrow("Explore Beyond Work", "/beyond-work.html")}</div><div class="g3 bw b2">{bw}</div></div></section>
 {band(close, True)}'''
 page("/index.html", "Riya Aranake \u2014 Builder, Business Thinker, Connector", "Portfolio of Riya Aranake: business, strategy, Founder\u2019s Office experience, product building and case studies.", "/", home)
@@ -175,7 +181,7 @@ II = ["apartment", "storefront", "volunteer_activism", "science"]
 def tl(x, i=0):
     meta = " \u00b7 ".join(v for v in [x["when"], x["loc"]] if v)
     slug = re.sub(r"[^a-z0-9]+", "-", x["co"].split()[0].lower()).strip("-")
-    return f'''<article class="card tl n{i % 2}"><div class="tlh"><div class="tlt"><span class="tile">{ic(II[i % 4])}</span><div><h2>{e(x["co"])}</h2><p class="role">{e(x["role"])}</p></div></div><span class="chip">{ic("calendar_today")} {e(meta)}</span></div>
+    return f'''<article id="{slug}" class="card tl n{i % 2}"><div class="tlh"><div class="tlt"><span class="tile">{ic(II[i % 4])}</span><div><h2>{e(x["co"])}</h2><p class="role">{e(x["role"])}</p></div></div><span class="chip">{ic("calendar_today")} {e(meta)}</span></div>
 <div class="tlb"><div class="tlx"><div class="g2"><div><h4>Responsibilities</h4><ul>{stack(x["resp"])}</ul></div><div><h4>Achievements</h4><ul>{stack(x["ach"])}</ul></div></div>
 <div class="key"><b>Key contribution</b><p>{e(x["key"])}</p></div></div>
 <figure class="tlp">{frame("internship-"+slug+".jpg", "Photo", "")}</figure></div></article>'''

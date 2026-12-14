@@ -146,3 +146,5 @@ footer{position:relative}footer:before{content:"";position:absolute;left:0;right
 .icard .dsym{position:absolute;right:26px;top:18px;height:62%;width:auto;opacity:.5;z-index:-1;transition:transform .6s,opacity .4s}.icard:hover .dsym{transform:rotate(-5deg) scale(1.06);opacity:.8}
 .icard>img.dsym{left:auto;bottom:auto;inset:18px 26px auto auto;object-fit:contain;object-position:right top}
 .icard>img.dsym.kk{height:auto;width:150px;top:26px;right:34px;inset:26px 34px auto auto}
+a.card.xl{color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px}a.card.xl h3{margin:2px 0 0}a.card.xl .lk{margin-top:auto;padding-top:14px;color:var(--wine);font-weight:600;transition:transform .3s}a.card.xl:hover .lk{transform:translateX(6px)}
+.tl{scroll-margin-top:100px}
