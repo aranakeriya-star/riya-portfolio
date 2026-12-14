@@ -256,7 +256,7 @@ def gal():
     return '<div class="g3 gal">' + "".join(frame(f"gallery-{i:02d}.jpg", "Photograph", "sq" + (" w2" if i in wides else "")) for i in range(1, total + 1)) + "</div>"
 DI = CFG.get("dance_instagram", ""); YT = CFG.get("youtube", "")
 DANCE_X = '<blockquote class="bwq">\u201cI don\u2019t see dance as a hobby, or even just a passion. It defines who I am. Without dance, Riya as a person would be incomplete.\u201d</blockquote>' + \
-  '<p class="bwl">' + (f'<a class="btn" href="{DI}" target="_blank" rel="noopener">Follow my dance page on Instagram \u2197</a>' if DI else "") + (f'<a class="btn alt" href="{YT}" target="_blank" rel="noopener">Watch my performances \u2197</a>' if YT else "") + '</p>'
+  '<p class="bwl">' + (f'<a class="btn" href="{DI}" target="_blank" rel="noopener">Follow my dance page on Instagram \u2197</a>' if DI else "") + '</p>'
 page("/beyond-work.html", "Beyond Work \u2014 Riya Aranake", "Dance and Kho Kho \u2014 the personal side of Riya Aranake.", "/beyond-work.html",
  f'''<section class="wrap ph1"><span class="eyebrow">Personal side</span><h1>Because Life Happens <em>Beyond the Workdesk.</em></h1><p class="lead">The interests that keep me curious, expressive and grounded.</p></section>
 <section class="wrap sec bws">{bart("01 \u00b7 Movement", "Dance", "Dance is not a hobby for me. It is who I am. Trained in classical dance and a performer on many stages, I have spent years finding myself in rhythm, expression and discipline \u2014 and it is also the reason Rythmic Beats exists.", pf("beyond-dance-1.jpg", "Dance", "On stage", "r1") + pf("beyond-dance-2.jpg", "Dance", "Rhythm &amp; discipline", "r2"), extra=DANCE_X)}
