@@ -256,7 +256,7 @@ DANCE_X = '<blockquote class="bwq">\u201cI don\u2019t see dance as a hobby, or e
 page("/beyond-work.html", "Beyond Work \u2014 Riya Aranake", "Dance and Kho Kho \u2014 the personal side of Riya Aranake.", "/beyond-work.html",
  f'''<section class="wrap ph1"><span class="eyebrow">Personal side</span><h1>Because Life Happens <em>Beyond the Workdesk.</em></h1><p class="lead">The interests that keep me curious, expressive and grounded.</p></section>
 <section class="wrap sec bws">{bart("01 \u00b7 Movement", "Dance", "Dance is not a hobby for me. It is who I am. Trained in classical dance and a performer on many stages, I have spent years finding myself in rhythm, expression and discipline \u2014 and it is also the reason Rythmic Beats exists.", pf("beyond-dance-1.jpg", "Dance", "On stage", "r1") + pf("beyond-dance-2.jpg", "Dance", "Rhythm &amp; discipline", "r2"), extra=DANCE_X)}
-{bart("02 \u00b7 On the field", "Kho Kho", "I play Kho Kho, a fast, strategic team sport that keeps me agile, alert and in sync with my team.", pf("beyond-khokho-1.jpg", "Kho Kho", "On the field", "r3"), True, True)}
+{bart("02 \u00b7 On the field", "Kho Kho", "I play Kho Kho, a fast, strategic team sport that keeps me agile, alert and in sync with my team.", pf("beyond-khokho-1.jpg", "Kho Kho", "65th National School Games · Kho-Kho U17", "r3"), True, True)}
 </section>
 <section class="wrap sec"><span class="eyebrow">Gallery</span><h2>Moments</h2>{gal()}</section>''')
 
