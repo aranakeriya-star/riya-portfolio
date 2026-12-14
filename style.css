@@ -145,3 +145,4 @@ footer{position:relative}footer:before{content:"";position:absolute;left:0;right
 .icard{border:3px solid transparent;background:linear-gradient(145deg,var(--wine),#8C1D3F) padding-box,var(--goldg) border-box}
 .icard .dsym{position:absolute;right:26px;top:18px;height:62%;width:auto;opacity:.5;z-index:-1;transition:transform .6s,opacity .4s}.icard:hover .dsym{transform:rotate(-5deg) scale(1.06);opacity:.8}
 .icard>img.dsym{left:auto;bottom:auto;inset:18px 26px auto auto;object-fit:contain;object-position:right top}
+.icard>img.dsym.kk{height:auto;width:150px;top:26px;right:34px;inset:26px 34px auto auto}
