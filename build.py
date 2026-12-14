@@ -7,7 +7,7 @@ RESUME = os.path.exists(S + "/Riya_Aranake_Resume.pdf")
 def img(n): return os.path.exists(f"{S}/img/{n}")
 e = html.escape
 
-NAV = [("Home", "/"), ("Internships", "/internships.html"), ("Projects", "/projects.html"),
+NAV = [("Home", "/home.html"), ("Internships", "/internships.html"), ("Projects", "/projects.html"),
        ("Leadership", "/leadership.html"), ("Beyond Work", "/beyond-work.html"), ("About", "/about.html"), ("Let\u2019s Connect", "/lets-connect.html")]
 SITE = "https://riya-aranake-portfolio-pi.vercel.app"
 RB = '<a class="btn" href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else ""
@@ -15,7 +15,7 @@ RB = '<a class="btn" href="/Riya_Aranake_Resume.pdf" download>Download Resume \u
 FX = (f'<a href="mailto:{CFG["email"]}">{CFG["email"]}</a>' if CFG.get("email") else "") + ('<a href="/Riya_Aranake_Resume.pdf" download>Download Resume \u2193</a>' if RESUME else "")
 def page(path, title, desc, active, body):
     def _a(n, u, cls=""): return f'<a href="{u}"{" aria-current=page" if u == active else ""}{cls}>{n}</a>'
-    GROUPS = [("Home", "/", []), ("Experience", "/internships.html", [("Internships", "/internships.html"), ("Leadership", "/leadership.html")]),
+    GROUPS = [("Home", "/home.html", []), ("Experience", "/internships.html", [("Internships", "/internships.html"), ("Leadership", "/leadership.html")]),
               ("Projects", "/projects.html", []), ("About", "/about.html", [("About me", "/about.html"), ("Beyond Work", "/beyond-work.html")]),
               ("Let\u2019s Connect", "/lets-connect.html", [])]
     nav = ""
@@ -30,10 +30,10 @@ def page(path, title, desc, active, body):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Riya Aranake"><meta property="og:url" content="{SITE}{path if path != '/index.html' else '/'}"><meta property="og:image" content="{SITE}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/img/og.jpg"><meta name="theme-color" content="#F4EDE0"><link rel="canonical" href="{SITE}{path if path != '/index.html' else '/'}"><link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head><body>
-<header><div class="wrap bar"><a class="logo logo-img" href="/" aria-label="Riya Aranake \u2014 Home"><img src="/img/logo-riya-aranake.png" alt="Riya Aranake" width="640" height="163"></a><nav id="nav">{nav}</nav>
+<header><div class="wrap bar"><a class="logo logo-img" href="/home.html" aria-label="Riya Aranake \u2014 Home"><img src="/img/logo-riya-aranake.png" alt="Riya Aranake" width="640" height="163"></a><nav id="nav">{nav}</nav>
 <div class="rt">{RB}<button id="mb" aria-label="Menu" aria-expanded="false">\u2630</button></div></div></header>
 <main>{body}</main>
-<footer><div class="wrap"><div class="fg"><div><a class="logo" href="/">Riya.<i>\u2726</i></a><p>Builder, business thinker and people person.</p></div>
+<footer><div class="wrap"><div class="fg"><div><a class="logo" href="/home.html">Riya.<i>\u2726</i></a><p>Builder, business thinker and people person.</p></div>
 <div class="fl">{foot}{FX}</div></div><p class="sm">\u00a9 2026 Riya Aranake \u00b7 Think \u2022 Build \u2022 Connect</p></div></footer>
 <button id="top" type="button" aria-label="Back to top">\u2191</button><div id="sp" aria-hidden="true"></div><script src="/site.js"></script><script defer src="/_vercel/insights/script.js"></script></body></html>'''
     p = S + path
@@ -174,7 +174,7 @@ home = f'''
 <div class="g2">{"".join(proj_link(p) for p in PROJ[:2])}</div><p class="more">{arrow("View all projects", "/projects.html")}</p</p></section>
 <section class="tint"><div class="wrap sec split"><div><span class="eyebrow">Beyond work</span><h2>Because Life Happens Beyond the Workdesk.</h2><p>Dance and Kho Kho \u2014 the two things that keep me moving.</p>{arrow("Explore Beyond Work", "/beyond-work.html")}</div><div class="g3 bw b2">{bw}</div></div></section>
 {band(close, True)}'''
-page("/index.html", "Riya Aranake \u2014 Builder, Business Thinker, Connector", "Portfolio of Riya Aranake: business, strategy, Founder\u2019s Office experience, product building and case studies.", "/", home)
+page("/home.html", "Riya Aranake \u2014 Builder, Business Thinker, Connector", "Portfolio of Riya Aranake: business, strategy, Founder\u2019s Office experience, product building and case studies.", "/home.html", home)
 
 # ---------- INTERNSHIPS ----------
 II = ["apartment", "storefront", "volunteer_activism", "science"]
@@ -304,6 +304,19 @@ page("/lets-connect.html", "Let\u2019s Connect \u2014 Riya Aranake", "Get in tou
 open(S + "/vercel.json", "w").write('{"cleanUrls":false}')
 print("built", len(os.listdir(S)), "items; resume:", RESUME)
 
-_urls = ["/", "/internships.html", "/projects.html", "/leadership.html", "/beyond-work.html", "/about.html", "/lets-connect.html"] + [f"/projects/{f}" for f in sorted(os.listdir(S + "/projects")) if f.endswith(".html")]
+_urls = ["/", "/home.html", "/internships.html", "/projects.html", "/leadership.html", "/beyond-work.html", "/about.html", "/lets-connect.html"] + [f"/projects/{f}" for f in sorted(os.listdir(S + "/projects")) if f.endswith(".html")]
 open(S + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in _urls) + "</urlset>")
 open(S + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+
+# ---------- COVER (first page: click to open the portfolio) ----------
+_cv = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riya\u2019s Portfolio</title><meta name="description" content="Riya Aranake \u2014 portfolio of business, strategy, product building and people. Click to open."><meta property="og:title" content="Riya\u2019s Portfolio"><meta property="og:description" content="Builder \u00b7 Business thinker \u00b7 People person. Click to open."><meta property="og:type" content="website"><meta property="og:url" content="{SITE}/"><meta property="og:image" content="{SITE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/img/og.jpg"><meta name="theme-color" content="#F4EDE0"><link rel="canonical" href="{SITE}/"><link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head>
+<body class="cv"><a class="cvf" href="/home.html" id="cvgo" aria-label="Open Riya\u2019s portfolio"><div class="cvk">
+<div class="cvp">{frame("riya.jpg", "Riya", "arch")}</div>
+<div class="cvt"><span class="eyebrow">Welcome</span><h1>Riya\u2019s <em>Portfolio</em></h1><p class="lead">Builder \u00b7 Business thinker \u00b7 People person</p><span class="btn cvb">Open Portfolio \u2192</span><small>or click anywhere to enter</small></div></div></a>
+<div class="cur cl" aria-hidden="true"></div><div class="cur cr" aria-hidden="true"></div>
+<script>(function(){{var a=document.getElementById('cvgo'),go=false;a.addEventListener('click',function(e){{if(go)return;e.preventDefault();go=true;try{{sessionStorage.setItem('curtain','1')}}catch(x){{}}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){{location.href='/home.html';return}}document.body.classList.add('shut');setTimeout(function(){{location.href='/home.html'}},850)}})}})();</script>
+<script defer src="/_vercel/insights/script.js"></script></body></html>'''
+open(S + "/index.html", "w", encoding="utf-8").write(_cv)
