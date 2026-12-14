@@ -152,7 +152,7 @@ MQ = "".join(f"<span>{x}</span>" for x in ['Founder, Rythmic Beats', '₹58L+ sa
 marq = f'<div class="mq" aria-label="Highlights"><div class="mqt">{MQ}{MQ}</div></div>'
 home = f'''
 <section class="hero wrap"><div><span class="eyebrow">Builder \u00b7 Business thinker \u00b7 People person</span>
-<h1>Hi, I\u2019m <em>Riya.</em></h1><p class="lead hook">I build products, sell with empathy and bring people together \u2014 now heading into the world of <em>luxury &amp; premium brands.</em></p>
+<h1>Hi, I\u2019m <em>Riya.</em></h1><p class="lead hook">I build, experiment, and bring ideas to life <span class="sy">:)</span></p>
 <svg class="brush" viewBox="0 0 200 12" aria-hidden="true"><path d="M2 9.5C52 3.5 130 2.5 198 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
 <div class="cta">{btn("Explore My Journey \u2192", "/internships.html")}{btn("View Projects", "/projects.html", True)}</div></div>
 <div class="collage">{frame("riya.jpg", "Riya", "arch")}{polaroid("collage-ideas.jpg", "Building Ideas", "p1")}{polaroid("collage-dance.jpg", "Dance", "p2")}{polaroid("collage-lens.jpg", "Through My Lens", "p3")}</div>
