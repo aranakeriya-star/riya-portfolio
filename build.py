@@ -38,7 +38,7 @@ def vid(slug, label):
 def frame(name, label, cls=""):
     # Placeholder always renders; a real image at /img/<name> covers it automatically (no code change, no rebuild).
     st = ""
-    if img(name) and "arch" not in cls:  # real photo present: match the frame to the photo's shape (clamped) so people are not cropped
+    if img(name) and "arch" not in cls and "polsq" not in cls:  # real photo present: match the frame to the photo's shape (clamped) so people are not cropped
         from PIL import Image
         w, h = Image.open(f"{S}/img/{name}").size
         st = f' style="aspect-ratio:{min(max(w / h, 4 / 3), 2.0):.3f}"'
@@ -118,7 +118,7 @@ W2 = "M0,40 C480,0 960,64 1440,24 L1440,64 L0,64 Z"
 def wave(bg, fill, d): return f'<div class="wv" style="background:var(--{bg})" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path style="fill:var(--{fill})" d="{d}"/></svg></div>'
 def band(inner, close=False):
     return wave("iv", "wine", W1) + f'<section class="band{" close" if close else ""}">{inner}</section>' + ("" if close else wave("wine", "iv", W2))
-def polaroid(n, l, pos): return f'<figure class="pol {pos}">{frame(n, l, "sq")}<figcaption>{l}</figcaption></figure>'
+def polaroid(n, l, pos): return f'<figure class="pol {pos}">{frame(n, l, "sq polsq")}<figcaption>{l}</figcaption></figure>'
 EI = ["work_history", "storefront", "diversity_1", "science"]
 def exp_card(x, i=0): return f'<article class="card">{ic(EI[i % 4])}<span class="eyebrow">{e(x["when"])}</span><h3>{e(x["co"])}</h3><p class="role">{e(x["role"])}</p><p class="stat">{e(x["stat"])}</p></article>'
 def proj_row(p, i=0):
