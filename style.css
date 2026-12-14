@@ -121,3 +121,18 @@ footer{position:relative}footer:before{content:"";position:absolute;left:0;right
 .rv .g2>*,.rv .g3>*,.rv .g4>*{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .rv.in .g2>*,.rv.in .g3>*,.rv.in .g4>*{opacity:1;transform:none;transition-delay:calc(var(--i,0)*90ms)}
 .rv.in .card:hover{transform:translateY(-5px)}
+/* hero: give text more room */
+.hero{grid-template-columns:1.45fr 1fr;gap:56px}.hero h1{font-size:clamp(3.4rem,6.2vw,5.4rem);line-height:1.04}
+.lead.hook{font-size:clamp(1.3rem,2vw,1.7rem);max-width:none;line-height:1.5}.hero .eyebrow{font-size:.8rem}.hero .cta .btn{padding:16px 30px;font-size:1.02rem}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+/* leadership ghungroo timeline */
+.ldw .ld{position:relative}
+/* interests cards */
+.int .lead{margin-bottom:8px}.intg{margin-top:26px;gap:26px}
+.icard{position:relative;display:flex;align-items:flex-end;min-height:340px;border-radius:28px;overflow:hidden;text-decoration:none;color:var(--iv);background:linear-gradient(145deg,var(--wine),#8C1D3F);border:1px solid rgba(196,138,31,.6);isolation:isolate;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.icard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.icard:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(60,8,24,0) 25%,rgba(60,8,24,.88) 100%)}
+.icard.ik:before{background:none}.icard .big{position:absolute;right:22px;top:14px;font-size:9rem;color:rgba(196,138,31,.28);font-variation-settings:'FILL' 1;z-index:-1;transition:transform .6s,color .4s}
+.ict{padding:26px 28px}.ict h3{font-size:2.1rem;color:#fff;margin:4px 0 6px}.ict p{color:var(--iv);margin:0 0 14px;max-width:34ch}.ict b{display:inline-block;color:#F3CD6E;font-weight:600;transition:transform .3s}
+.icard:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(51,34,31,.25)}.icard:hover>img{transform:scale(1.07)}.icard:hover b{transform:translateX(8px)}.icard.ik:hover .big{transform:rotate(-8deg) scale(1.1);color:rgba(243,205,110,.5)}
+@media(max-width:860px){.icard{min-height:300px}}

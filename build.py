@@ -184,7 +184,7 @@ page("/internships.html", "Internships & Field Experience \u2014 Riya Aranake", 
 
 # ---------- PROJECTS + CASE STUDIES ----------
 def prow(p, i):
-    if i == 1: return band(f'<div class="wrap">{proj_row(p)}</div>')
+    if i in (1, 3): return band(f'<div class="wrap">{proj_row(p)}</div>')
     return f'<section class="wrap {"sec" if i != 2 else "sec2"}"><div class="pc{" t" if i > 1 else ""}">{proj_row(p)}</div></section>'
 page("/projects.html", "Projects \u2014 Riya Aranake", "Product building, startup operations and strategy case studies.", "/projects.html",
  f'<section class="wrap ph1"><span class="eyebrow">Selected work</span><h1>Ventures, Strategy &amp; <em>Case Studies.</em></h1><p class="lead">What I built, what I analysed, and what I learned.</p></section>' + "".join(prow(p, i) for i, p in enumerate(PROJ)))
@@ -246,7 +246,7 @@ def ach_card(a): return f'<article class="card ac">{ic(a[0])}<span class="eyebro
 def cert_card(c): return f'<article class="card ac">{ic("workspace_premium")}<span class="eyebrow">{e(c[2])}</span><h3>{e(c[0])}</h3><p class="role">{e(c[1])}</p><p>{e(c[3])}</p></article>'
 page("/leadership.html", "Leadership & Achievements \u2014 Riya Aranake", "Leadership roles, positions of responsibility, awards and certifications of Riya Aranake.", "/leadership.html",
  f'<section class="wrap ph1"><span class="eyebrow">Leadership &amp; recognition</span><h1>Leading Teams, <em>Earning Trust.</em></h1><p class="lead">Positions of responsibility, awards and recognition across TAPMI and Masters\u2019 Union.</p></section>'
- f'<section class="wrap sec"><span class="eyebrow">Positions of responsibility</span><h2>Leadership &amp; Community</h2><div class="ldl">{"".join(ld_card(x) for x in LEAD)}</div></section>'
+ f'<section class="wrap sec" style="padding-bottom:8px"><span class="eyebrow">Positions of responsibility</span><h2>Leadership &amp; Community</h2></section><section class="wrap sec tlw ldw" style="padding-top:20px"><span class="gh" aria-hidden="true"><img src="/img/ghungroo.png" alt="" width="134" height="107"></span>{"".join(ld_card(x) for x in LEAD)}</section>'
  f'<section class="tint"><div class="wrap sec"><span class="eyebrow">Recognition</span><h2>Achievements &amp; Awards</h2><div class="g3 acg">{"".join(ach_card(a) for a in ACH)}</div></div></section>'
  f'<section class="wrap sec"><span class="eyebrow">Learning</span><h2>Certifications</h2><div class="g3 acg cg">{"".join(cert_card(c) for c in CERT)}</div></section>')
 
@@ -256,12 +256,14 @@ page("/about.html", "About \u2014 Riya Aranake", "Education, mindset and strengt
 <article class="card">{ic("account_balance")}<h3>TAPMI</h3><p>BBA (2023 \u2013 2026) \u00b7 CGPA 8.4/10 \u00b7 Rank 22/189 \u00b7 Co-convenor, TAPMI Sustainability Committee.</p></article></div>
 <div class="g4 mv">{"".join(f"<article class=card>{ic(i)}<h3>{e(a)}</h3><p>{e(b)}</p></article>" for i, a, b in MV)}</div></section>
 {band(bring)}
-<section class="wrap sec"><div class="split"><div><h2>Interests</h2><p>Dance and Kho Kho.</p></div><div>{arrow("Explore Beyond Work", "/beyond-work.html")}</div></div></section>''')
+<section class="wrap sec int"><span class="eyebrow">Beyond the resume</span><h2>The part of me that doesn\u2019t fit <em>on a CV.</em></h2><p class="lead">Two things I\u2019d never trade for a free weekend. Tap in to see the stage, the court and the story behind them.</p>
+<div class="g2 intg"><a class="icard" href="/beyond-work.html#dance"><img src="/img/beyond-dance.jpg" alt="" loading="lazy"><span class="ict"><span class="eyebrow gold">01 \u00b7 Movement</span><h3>Dance</h3><p>Classical-trained, stage-tested. It\u2019s the reason Rythmic Beats exists.</p><b>See the performances \u2192</b></span></a>
+<a class="icard ik" href="/beyond-work.html#kho-kho"><span class="ms big" aria-hidden="true">directions_run</span><span class="ict"><span class="eyebrow gold">02 \u00b7 On the field</span><h3>Kho Kho</h3><p>Represented CBSE at the 65th National School Games \u2014 speed, strategy, and trusting your team.</p><b>See the certificate \u2192</b></span></a></div></section>''')
 
 # ---------- BEYOND WORK ----------
 def pf(n, l, cap, rot, fc="sq"): return f'<figure class="pol st {rot}">{frame(n, l, fc)}<figcaption>{cap}</figcaption></figure>'
 def bart(k, t, txt, media, flip=False, tint=False, extra=""):
-    return f'<article class="bwa{" flip" if flip else ""}{" pc" if tint else ""}"><div class="bwm">{media}</div><div><span class="eyebrow">{k}</span><h2>{t}</h2><p>{txt}</p>{extra}</div></article>'
+    return f'<article id="{re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")}" class="bwa{" flip" if flip else ""}{" pc" if tint else ""}"><div class="bwm">{media}</div><div><span class="eyebrow">{k}</span><h2>{t}</h2><p>{txt}</p>{extra}</div></article>'
 def gal():
     n = 0
     while img(f"gallery-{n + 1:02d}.jpg"): n += 1
@@ -282,7 +284,7 @@ page("/beyond-work.html", "Beyond Work \u2014 Riya Aranake", "Dance and Kho Kho 
 em, li, ig, ep = (CFG.get(k, "") for k in ("email", "linkedin", "instagram", "form_endpoint"))
 def cc(icon, label, val, url, ext=False):
     return f'<a class="card cc" href="{url}"{" target=_blank rel=noopener" if ext else ""}>{ic(icon)}<span class="eyebrow">{label}</span><b>{e(val)}</b></a>'
-rows = (cc("mail", "Professional email", em, f"mailto:{em}") if em else "") + (cc("work", "LinkedIn", li.replace("https://www.", ""), li, True) if li else "") + (cc("photo_camera", "Instagram", ig.rstrip("/").split("/")[-1], ig, True) if ig else "")
+rows = (cc("mail", "Email", em, f"mailto:{em}") if em else "") + (cc("work", "LinkedIn", li.replace("https://www.", ""), li, True) if li else "") + (cc("photo_camera", "Instagram", ig.rstrip("/").split("/")[-1], ig, True) if ig else "")
 if ep:
     form = f'''<form class="card" id="cf" action="{e(ep)}" method="post" data-email="{e(em)}"><h2>Send a Note</h2><label>Your name<input name="name" required autocomplete="name"></label><label>Email address<input type="email" name="email" required autocomplete="email"></label>
 <label>Topic<select name="topic"><option>Internship / Full-Time Opportunity</option><option>Project or Venture Collaboration</option><option>Rythmic Beats Inquiry</option><option>Coffee Chat / Networking</option><option>Other / General Inquiry</option></select></label>
