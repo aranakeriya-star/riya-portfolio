@@ -95,3 +95,4 @@ footer{position:relative}footer:before{content:"";position:absolute;left:0;right
 .eyebrow:before{content:"";display:inline-block;width:22px;height:2px;margin-right:9px;vertical-align:middle;background:var(--goldg);border-radius:2px}
 .tint,.band{border-image:var(--goldg) 1}
 .bwq{border-image:linear-gradient(180deg,#F3CD6E,#9A6200) 1}
+.pol:not(.st){width:168px}
