@@ -263,8 +263,7 @@ page("/leadership.html", "Leadership & Achievements \u2014 Riya Aranake", "Leade
 page("/about.html", "About \u2014 Riya Aranake", "Education, mindset and strengths of Riya Aranake.", "/about.html",
  f'''<section class="wrap ph1 two2"><div><span class="eyebrow">About me</span><h1>The Person Behind the <em>Ambition.</em></h1><p class="lead">Business student and builder, with experience in customer operations, corporate social responsibility, and social impact.</p></div><div>{frame("riya-about.jpg", "Riya", "arch")}</div></section>
 <section class="wrap sec"><h2>Education</h2><div class="g2"><article class="card">{ic("school")}<h3>Masters\u2019 Union</h3><p>PGP in Technology &amp; Business Management, Young Leaders Cohort (2026 \u2013 present).</p></article>
-<article class="card">{ic("account_balance")}<h3>TAPMI</h3><p>BBA (2023 \u2013 2026) \u00b7 CGPA 8.4/10 \u00b7 Rank 22/189 \u00b7 Co-convenor, TAPMI Sustainability Committee.</p></article></div>
-<div class="g4 mv">{"".join(f"<article class=card>{ic(i)}<h3>{e(a)}</h3><p>{e(b)}</p></article>" for i, a, b in MV)}</div></section>
+<article class="card">{ic("account_balance")}<h3>TAPMI</h3><p>BBA (2023 \u2013 2026) \u00b7 CGPA 8.4/10 \u00b7 Rank 22/189 \u00b7 Co-convenor, TAPMI Sustainability Committee.</p></article></div></section>
 {band(bring)}
 <section class="wrap sec int"><span class="eyebrow">Beyond the resume</span><h2>The part of me that doesn\u2019t fit <em>on a CV.</em></h2><p class="lead">Two things I\u2019d never trade for a free weekend. Tap in to see the stage, the court and the story behind them.</p>
 <div class="g2 intg"><a class="icard ik" href="/beyond-work.html#dance"><img class="dsym" src="/img/dance-symbol.png" alt="" aria-hidden="true"><span class="ict"><span class="eyebrow gold">01 \u00b7 Movement</span><h3>Dance</h3><p>Classical-trained, stage-tested. It\u2019s the reason Rythmic Beats exists.</p><b>Click to explore more \u2192</b></span></a>
