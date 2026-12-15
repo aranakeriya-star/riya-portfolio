@@ -184,7 +184,7 @@ def tl(x, i=0):
     return f'''<article id="{slug}" class="card tl n{i % 2}"><div class="tlh"><div class="tlt"><span class="tile">{ic(II[i % 4])}</span><div><h2>{e(x["co"])}</h2><p class="role">{e(x["role"])}</p></div></div><span class="chip">{ic("calendar_today")} {e(meta)}</span></div>
 <div class="tlb"><div class="tlx"><div class="g2"><div><h4>Responsibilities</h4><ul>{stack(x["resp"])}</ul></div><div><h4>Achievements</h4><ul>{stack(x["ach"])}</ul></div></div>
 <div class="key"><b>Key contribution</b><p>{e(x["key"])}</p></div></div>
-<figure class="tlp">{frame("internship-"+slug+".jpg", "Photo", "")}</figure></div></article>'''
+<figure class="tlp">{frame("internship-"+slug+".jpg", "Photo", "nat" if slug=="anubhav" else "")}</figure></div></article>'''
 page("/internships.html", "Internships & Field Experience \u2014 Riya Aranake", "Retail sales and social-sector research experience.", "/internships.html",
  f'<section class="wrap ph1"><span class="eyebrow">Professional experience</span><h1>Internships &amp; <em>Field Experience.</em></h1><p class="lead">Learning through execution, stakeholder engagement and real-world projects.</p></section><section class="wrap sec tlw"><span class="gh" aria-hidden="true"><img src="/img/ghungroo.png" alt="" width="134" height="107"></span>{"".join(tl(x, i) for i, x in enumerate(INTERN))}</section>')
 
