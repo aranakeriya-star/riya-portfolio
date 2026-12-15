@@ -263,8 +263,8 @@ page("/about.html", "About \u2014 Riya Aranake", "Education, mindset and strengt
 <div class="g4 mv">{"".join(f"<article class=card>{ic(i)}<h3>{e(a)}</h3><p>{e(b)}</p></article>" for i, a, b in MV)}</div></section>
 {band(bring)}
 <section class="wrap sec int"><span class="eyebrow">Beyond the resume</span><h2>The part of me that doesn\u2019t fit <em>on a CV.</em></h2><p class="lead">Two things I\u2019d never trade for a free weekend. Tap in to see the stage, the court and the story behind them.</p>
-<div class="g2 intg"><a class="icard ik" href="/beyond-work.html#dance"><img class="dsym" src="/img/dance-symbol.png" alt="" aria-hidden="true"><span class="ict"><span class="eyebrow gold">01 \u00b7 Movement</span><h3>Dance</h3><p>Classical-trained, stage-tested. It\u2019s the reason Rythmic Beats exists.</p><b>See the performances \u2192</b></span></a>
-<a class="icard ik" href="/beyond-work.html#kho-kho"><img class="dsym kk" src="/img/khokho-symbol.png" alt="" aria-hidden="true"><span class="ict"><span class="eyebrow gold">02 \u00b7 On the field</span><h3>Kho Kho</h3><p>Represented CBSE at the 65th National School Games \u2014 speed, strategy, and trusting your team.</p><b>See the certificate \u2192</b></span></a></div></section>''')
+<div class="g2 intg"><a class="icard ik" href="/beyond-work.html#dance"><img class="dsym" src="/img/dance-symbol.png" alt="" aria-hidden="true"><span class="ict"><span class="eyebrow gold">01 \u00b7 Movement</span><h3>Dance</h3><p>Classical-trained, stage-tested. It\u2019s the reason Rythmic Beats exists.</p><b>Click to explore more \u2192</b></span></a>
+<a class="icard ik" href="/beyond-work.html#kho-kho"><img class="dsym kk" src="/img/khokho-symbol.png" alt="" aria-hidden="true"><span class="ict"><span class="eyebrow gold">02 \u00b7 On the field</span><h3>Kho Kho</h3><p>Represented CBSE at the 65th National School Games \u2014 speed, strategy, and trusting your team.</p><b>Click to explore more \u2192</b></span></a></div></section>''')
 
 # ---------- BEYOND WORK ----------
 def pf(n, l, cap, rot, fc="sq"): return f'<figure class="pol st {rot}">{frame(n, l, fc)}<figcaption>{cap}</figcaption></figure>'
