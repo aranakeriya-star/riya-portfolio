@@ -169,3 +169,4 @@ body.open-c .cur{transform:translateX(0);transition:none}body.open-c.go .cur.cl{
 .ldp{grid-template-columns:1fr!important}
 @media(min-width:861px){.ldb{grid-template-columns:minmax(0,1fr) 340px!important}}
 @media(min-width:861px){.ldb{grid-template-columns:minmax(0,1fr) 300px!important}.ldp .ph{aspect-ratio:3/2!important}}
+@media(min-width:861px){.ldb{align-items:center!important}}
