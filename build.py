@@ -69,9 +69,9 @@ INTERN = [
   key="I learned that people buy when they feel listened to, not pushed. Asking first and recommending second turned walk-ins into buyers, and many came back."),
  dict(co="Janwani NGO", role="Social Sector Intern \u2014 Solid Waste Management", when="May\u201924 \u2013 July\u201924", loc="Pune",
   tag="Waste segregation research", stat="55+ stakeholders engaged",
-  resp=["Engaged 55+ stakeholders across PMC, SWaCH, Janwani and slum communities.", "Executed 10+ project activities, including household mapping and awareness for the Zero Garbage project."],
+  resp=["Engaged 55+ stakeholders across PMC, SWaCH, Janwani and slum communities.", "Executed 10+ project activities, including household mapping and awareness for the Zero Garbage project.", "Helped build the Kelewadi household survey: coded households, mapped the area on the ground and framed section-wise questions."],
   ach=["Identified 4 waste segregation triggers using design thinking, empathy mapping and consumer behaviour insights.", "Translated household insights into targeted awareness initiatives."],
-  key="Learned to ground community programmes in behavioural insight."),
+  key="Fieldwork is nothing like office work: people only open up once they trust you. When residents did not want to be on camera, I switched to voice interviews, and consent forms helped us clear permission delays."),
 ]
 ANUBHAV = dict(co="Anubhav", role="Research and Networking Intern", when="March\u201924 \u2013 August\u201924", loc="", tag="Startup \u00b7 Research & networking", stat="Research \u00b7 Survey design",
   resp=["Conducted research and contributed to survey design and data collection to generate actionable insights.", "Engaged students and stakeholders to gather feedback, strengthen participation and support networking initiatives."],
