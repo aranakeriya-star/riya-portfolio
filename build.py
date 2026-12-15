@@ -220,13 +220,17 @@ bring = f'<div class="wrap"><span class="eyebrow gold">Grounded strengths</span>
 # ---------- LEADERSHIP ----------
 LEAD = [
  dict(slug="sewa", org="SEWA Club, Masters\u2019 Union", role="Core Team Member", when="Present", loc="Gurugram", icon="diversity_3",
-  pts=["Selected as a core team member to coordinate student-led initiatives and community engagement."]),
+  pts=["Selected as a core team member to coordinate student-led initiatives and community engagement.", "Owned event communication and logistics: emails, WhatsApp messages, posters, post copy, attendance files and Google Forms."],
+  lrn="Seva means service to the community, and it gave me more than I expected. At an event for acid attack survivors, hearing their stories sparked something in me. Not sympathy, and not quite self-motivation, but an inner push to do more with what I have."),
  dict(slug="google-frat", org="Google Fraternity, Masters\u2019 Union", role="Core Member", when="Present", loc="Gurugram", icon="groups",
-  pts=["Core member of the Google fraternity at Masters\u2019 Union.", "Won the Duo Dance category at the Inter-FRAT Competition (Sep\u201926), representing the fraternity."]),
+  pts=["Core member of the Google fraternity at Masters\u2019 Union.", "Won the Duo Dance category at the Inter-FRAT Competition (Sep\u201926), representing the fraternity.", "Choreographed the performance in three days: chose the song, coordinated with my partner, then taught and coordinated the other groups."],
+  lrn="When you stop chasing the reward and keep doing the work well, it comes back bigger. That is how we won."),
  dict(slug="scot", org="Sustainability Committee of TAPMI (SCOT)", role="Co-convenor", when="Feb\u201924 \u2013 Apr\u201926", loc="Bengaluru", icon="eco",
-  pts=["Led end-to-end execution of SustainShikhar 2.0, coordinating a 30-member cross-functional team across 5 events.", "Organised stakeholder engagement sessions with social entrepreneurs to promote sustainability awareness."]),
+  pts=["Led end-to-end execution of SustainShikhar 2.0, coordinating a 30-member cross-functional team across 5 events.", "Coordinated with stakeholders, vendors and founders to deliver the events."],
+  lrn="Leadership means getting things done through people: managing vendors, speaking professionally with founders and keeping a team moving. Marketing was the hardest part, because many people find sustainability vague and are not convinced by it. I learned to sell an idea people do not yet believe in."),
  dict(slug="vso", org="Voluntary Social Organization (VSO)", role="Social Impact", when="Aug\u201923 \u2013 Apr\u201926", loc="", icon="volunteer_activism",
-  pts=["Supported stakeholder engagement for 50+ visually impaired students through the Happy Festival.", "Organised and led street-mob performances during Utsaav to drive public awareness and engagement."]),
+  pts=["Supported stakeholder engagement for 50+ visually impaired students through the Happy Festival.", "Organised and led street-mob performances during Utsaav to drive public awareness and engagement."],
+  lrn="The Happy Festival changed what happiness means to me. We get stressed over petty things, and the visually impaired students showed me what real happiness looks like. Teaching in government schools and visiting old-age homes exposed me to ground-level challenges and taught me to stay rooted in my community."),
 ]
 ACH = [
  ("emoji_events", "Sep\u201926", "Won the Duo Dance category at the Inter-FRAT Competition at Masters\u2019 Union, representing the Google fraternity."),
@@ -247,7 +251,7 @@ def lgo(x):
 def ld_card(x):
     meta = " \u00b7 ".join(v for v in [x["when"], x["loc"]] if v)
     return f'''<article class="card ld"><div class="tlh"><div class="tlt">{lgo(x)}<div><h2>{e(x["org"])}</h2><p class="role">{e(x["role"])}</p></div></div><span class="chip">{ic("calendar_today")} {e(meta)}</span></div>
-<div class="ldb"><ul>{stack(x["pts"])}</ul><div class="ldp">{frame("leadership-"+x["slug"]+"-1.jpg", "Photo", "")}{frame("leadership-"+x["slug"]+"-2.jpg", "Photo", "")}</div></div></article>'''
+<div class="ldb"><div class="ldt"><ul>{stack(x["pts"])}</ul>{("<p class=lrn><b>What I learned</b>"+e(x["lrn"])+"</p>") if x.get("lrn") else ""}</div><div class="ldp">{frame("leadership-"+x["slug"]+"-1.jpg", "Photo", "")}{frame("leadership-"+x["slug"]+"-2.jpg", "Photo", "")}</div></div></article>'''
 def ach_card(a): return f'<article class="card ac">{ic(a[0])}<span class="eyebrow">{e(a[1])}</span><p>{e(a[2])}</p></article>'
 def cert_card(c): return f'<article class="card ac">{ic("workspace_premium")}<span class="eyebrow">{e(c[2])}</span><h3>{e(c[0])}</h3><p class="role">{e(c[1])}</p><p>{e(c[3])}</p></article>'
 page("/leadership.html", "Leadership & Achievements \u2014 Riya Aranake", "Leadership roles, positions of responsibility, awards and certifications of Riya Aranake.", "/leadership.html",
